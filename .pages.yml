@@ -1,0 +1,71 @@
+media:
+  input: images/news
+  output: images/news
+
+content:
+  - name: news
+    label: Новости
+    type: file
+    path: content/news.json
+    list: true
+    fields:
+      - name: id
+        label: Идентификатор
+        type: string
+        required: true
+        description: Уникальный идентификатор латиницей, например leadership-march-2026.
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: date
+        label: Дата публикации
+        type: date
+        required: true
+      - name: summary
+        label: Краткое описание
+        type: text
+      - name: cover
+        label: Обложка
+        type: image
+      - name: body
+        label: Текст новости
+        type: text
+        required: true
+        description: Разделяйте абзацы пустой строкой.
+      - name: images
+        label: Фотографии в статье
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Изображение
+            type: image
+            required: true
+          - name: alt
+            label: Описание изображения
+            type: string
+          - name: caption
+            label: Подпись
+            type: string
+      - name: links
+        label: Ссылки на других платформах
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Название площадки
+            type: string
+            required: true
+          - name: url
+            label: Ссылка
+            type: string
+            required: true
+            pattern:
+              regex: '^https://\S+$'
+              message: Укажите полный адрес, начинающийся с https://
+      - name: published
+        label: Опубликовано
+        type: boolean
+        default: false

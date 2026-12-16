@@ -77,13 +77,23 @@
       </section>
       <section id="news" class="page-section mobile-news-panel" role="tabpanel" aria-label="Новости" hidden>
         <h2>Новости</h2>
+        <div class="news-list" id="mobile-news-list" aria-live="polite">
+          <p class="news-status">Загрузка новостей…</p>
+        </div>
       </section>
     </section>
 
     <aside class="right-column" aria-labelledby="news-heading">
       <h2 id="news-heading">Новости</h2>
+      <div class="news-list" id="desktop-news-list" aria-live="polite">
+        <p class="news-status">Загрузка новостей…</p>
+      </div>
     </aside>
   </main>
+  <dialog class="news-dialog" id="news-dialog" aria-label="Новость">
+    <button class="news-dialog-close" type="button" aria-label="Закрыть новость">&times;</button>
+    <div id="news-dialog-content"></div>
+  </dialog>
   <footer>
     <div class="footer-wrapper">
       <p>Follow us via social media:</p>
@@ -108,5 +118,6 @@
     <div class="footer-copy-text">(c) paleriders.com All rights reserved.</div>
   </footer>
   <script src="js/main.js" defer></script>
+  <script src="js/news.js" defer></script>
 </body>
 </html>

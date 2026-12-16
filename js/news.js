@@ -127,6 +127,27 @@ function appendNewsParagraphs(container, text) {
     });
 }
 
+function createNewsIconButton(label, pathData, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "news-icon-button";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.classList.add("news-icon");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", pathData);
+    icon.append(path);
+    button.append(icon);
+    button.addEventListener("click", onClick);
+    return button;
+}
+
 function createNewsArticle(article, isInline = false) {
   const articleElement = document.createElement("article");
   articleElement.className = "news-article";
@@ -135,15 +156,16 @@ function createNewsArticle(article, isInline = false) {
     const actions = document.createElement("div");
     actions.className = "news-inline-actions";
 
-    const expandButton = document.createElement("button");
-    expandButton.type = "button";
-    expandButton.textContent = "Открыть на весь экран";
-    expandButton.addEventListener("click", () => openNewsDialog(article));
-
-    const closeButton = document.createElement("button");
-    closeButton.type = "button";
-    closeButton.textContent = "Закрыть новость";
-    closeButton.addEventListener("click", () => closeInlineNewsArticle());
+    const expandButton = createNewsIconButton(
+      "Открыть на весь экран",
+      "M8 3H4a1 1 0 0 0-1 1v4 M16 3h4a1 1 0 0 1 1 1v4 M21 16v4a1 1 0 0 1-1 1h-4 M8 21H4a1 1 0 0 1-1-1v-4",
+      () => openNewsDialog(article)
+    );
+    const closeButton = createNewsIconButton(
+      "Закрыть новость",
+      "M5 5 19 19M19 5 5 19",
+      () => closeInlineNewsArticle()
+    );
 
     actions.append(expandButton, closeButton);
     articleElement.append(actions);

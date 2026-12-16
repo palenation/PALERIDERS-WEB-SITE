@@ -92,7 +92,11 @@
     </aside>
   </main>
   <dialog class="news-dialog" id="news-dialog" aria-label="Новость">
-    <button class="news-dialog-close" type="button" aria-label="Закрыть новость">&times;</button>
+    <button class="news-dialog-close" type="button" aria-label="Закрыть новость" title="Закрыть новость">
+      <svg class="news-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M5 5 19 19M19 5 5 19"></path>
+      </svg>
+    </button>
     <div id="news-dialog-content"></div>
   </dialog>
   <footer>

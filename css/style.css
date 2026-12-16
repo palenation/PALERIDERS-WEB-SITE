@@ -20,12 +20,39 @@
 }
 
 html {
+  position: relative;
+  isolation: isolate;
   min-width: 320px;
   min-height: 100%;
   background: #070706;
 }
 
+html::before {
+  position: fixed;
+  z-index: 0;
+  inset: -50%;
+  background-image: url("../images/logo.png");
+  background-repeat: repeat;
+  background-size: 220px 224px;
+  content: "";
+  opacity: 0.22;
+  pointer-events: none;
+  transform: rotate(-10deg);
+  animation: logo-pattern-drift 36s linear infinite;
+}
+
+@keyframes logo-pattern-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 220px 224px;
+  }
+}
+
 body {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-rows: clamp(180px, 19vw, 220px) minmax(0, 1fr) auto;
   width: min(100%, var(--site-width));
@@ -76,6 +103,10 @@ main > * {
   padding: 12px;
   border: 1px solid var(--color-border);
   background: rgba(0, 0, 0, 0.28);
+}
+
+.sidebar-heading {
+  display: none;
 }
 
 .sidebar-navigation ul {
@@ -141,6 +172,26 @@ main > * {
   font-weight: 400;
 }
 
+@media (min-width: 761px) {
+  .sidebar-heading {
+    display: block;
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-accent);
+    font-size: 1.05rem;
+    font-weight: 400;
+    text-align: center;
+  }
+
+  .right-column h2 {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+  }
+}
+
 .music-player {
   min-height: 0;
   padding: 8px;
@@ -159,6 +210,19 @@ main > * {
   text-align: center;
 }
 
+.player-toggle {
+  display: none;
+}
+
+.player-content {
+  max-height: none;
+  overflow: visible;
+}
+
+.player-content-inner {
+  min-height: 0;
+}
+
 .player-track {
   height: 1.25em;
   margin: 0 0 6px;
@@ -172,7 +236,10 @@ main > * {
 .player-track-marquee {
   display: flex;
   width: max-content;
-  animation: track-marquee 10s linear infinite;
+}
+
+.player-track-marquee.is-scrolling {
+  animation: track-marquee var(--marquee-duration, 14s) linear infinite;
 }
 
 .player-track-copy {
@@ -181,13 +248,15 @@ main > * {
   white-space: nowrap;
 }
 
+.player-track-copy[hidden] {
+  display: none;
+}
+
 @keyframes track-marquee {
-  0%,
-  12% {
+  from {
     transform: translateX(0);
   }
-  88%,
-  100% {
+  to {
     transform: translateX(-50%);
   }
 }
@@ -337,8 +406,81 @@ a {
   }
 
   .left-column {
-    grid-template-rows: auto 190px;
+    grid-template-rows: auto auto;
     gap: 12px;
+  }
+
+  .music-player {
+    align-self: start;
+  }
+
+  .music-player h2 {
+    display: none;
+  }
+
+  .player-toggle {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    width: 100%;
+    align-items: center;
+    padding: 4px 2px 11px;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-accent);
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .player-toggle-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: start;
+    transition: transform 0.25s ease;
+  }
+
+  .player-toggle-arrow span {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--color-accent);
+    border-bottom: 1.5px solid var(--color-accent);
+    transform: rotate(45deg);
+  }
+
+  .player-toggle-arrow span + span {
+    margin-top: -5px;
+  }
+
+  .player-toggle-arrow-right {
+    justify-self: end;
+  }
+
+  .player-content-inner {
+    padding-top: 10px;
+  }
+
+  .player-content .player-track-marquee {
+    animation-play-state: paused;
+  }
+
+  .music-player.is-open .player-content .player-track-marquee.is-scrolling {
+    animation-play-state: running;
+  }
+
+  .music-player.is-open .player-toggle-arrow {
+    transform: rotate(180deg);
+  }
+
+  .player-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .music-player.is-open .player-content {
+    max-height: 220px;
   }
 
   .sidebar-navigation ul {
@@ -383,11 +525,20 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html::before {
+    animation: none;
+  }
+
+  .player-toggle-arrow,
+  .player-content {
+    transition: none;
+  }
+
   .content-column {
     scroll-behavior: auto;
   }
 
-  .player-track-marquee {
+  .player-track-marquee.is-scrolling {
     animation: none;
   }
 }

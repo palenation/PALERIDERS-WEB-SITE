@@ -43,9 +43,17 @@ const volumeInput = document.querySelector("#player-volume");
 const trackTitle = document.querySelector("#player-track");
 const currentTimeLabel = document.querySelector("#player-current");
 const durationLabel = document.querySelector("#player-duration");
+const playerToggle = document.querySelector("#player-toggle");
+const musicPlayer = document.querySelector(".music-player");
 
 let currentTrack = 0;
 let seeking = false;
+
+playerToggle.addEventListener("click", () => {
+  const isExpanded = playerToggle.getAttribute("aria-expanded") === "true";
+  playerToggle.setAttribute("aria-expanded", String(!isExpanded));
+  musicPlayer.classList.toggle("is-open", !isExpanded);
+});
 
 function formatTrackName(fileName) {
   return fileName
@@ -63,6 +71,27 @@ function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60);
   const remainder = Math.floor(seconds % 60);
   return `${minutes}:${remainder.toString().padStart(2, "0")}`;
+}
+
+function updateTrackMarquee() {
+  const marquee = trackTitle.querySelector(".player-track-marquee");
+  if (!marquee) {
+    return;
+  }
+
+  const [firstCopy, secondCopy] = marquee.children;
+  const copyWidth = firstCopy.getBoundingClientRect().width;
+  const textWidth = copyWidth - parseFloat(getComputedStyle(firstCopy).paddingRight);
+  const shouldScroll = textWidth > trackTitle.clientWidth;
+
+  secondCopy.hidden = !shouldScroll;
+  marquee.classList.toggle("is-scrolling", shouldScroll);
+
+  if (shouldScroll) {
+    marquee.style.setProperty("--marquee-duration", `${Math.max(12, copyWidth / 32)}s`);
+  } else {
+    marquee.style.removeProperty("--marquee-duration");
+  }
 }
 
 function setTrack(index, playImmediately = false) {
@@ -83,6 +112,7 @@ function setTrack(index, playImmediately = false) {
   secondCopy.textContent = title;
   marquee.append(firstCopy, secondCopy);
   trackTitle.append(marquee);
+  updateTrackMarquee();
   seekInput.value = "0";
   currentTimeLabel.textContent = "0:00";
   durationLabel.textContent = "0:00";
@@ -97,6 +127,8 @@ function setTrack(index, playImmediately = false) {
 
 audio.volume = Number(volumeInput.value) / 100;
 setTrack(0);
+window.addEventListener("resize", updateTrackMarquee);
+document.fonts.ready.then(updateTrackMarquee);
 
 playButton.addEventListener("click", () => {
   if (audio.paused) {

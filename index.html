@@ -13,6 +13,7 @@
   <main>
     <aside class="left-column" aria-label="Навигация и плеер">
       <nav class="sidebar-navigation" aria-label="Основная навигация">
+        <h2 class="sidebar-heading">Навигация</h2>
         <ul>
           <li><a href="#home" role="tab" aria-controls="home" aria-current="location">Главная</a></li>
           <li><a href="#history" role="tab" aria-controls="history">История</a></li>
@@ -25,27 +26,36 @@
 
       <section class="music-player" aria-label="Музыкальный плеер">
         <audio id="audio-player"></audio>
-        <h2>Радио</h2>
-        <p class="player-track" id="player-track">
-          <span class="player-track-marquee">
-            <span class="player-track-copy">Выберите трек</span>
-            <span class="player-track-copy" aria-hidden="true">Выберите трек</span>
-          </span>
-        </p>
-        <div class="player-progress">
-          <span id="player-current">0:00</span>
-          <input id="player-seek" type="range" min="0" max="100" value="0" aria-label="Позиция трека">
-          <span id="player-duration">0:00</span>
+        <h2 class="player-heading">Радио</h2>
+        <button type="button" class="player-toggle" id="player-toggle" aria-expanded="false" aria-controls="player-content">
+          <span class="player-toggle-arrow" aria-hidden="true"><span></span><span></span></span>
+          <span>Радио</span>
+          <span class="player-toggle-arrow player-toggle-arrow-right" aria-hidden="true"><span></span><span></span></span>
+        </button>
+        <div class="player-content" id="player-content">
+          <div class="player-content-inner">
+            <p class="player-track" id="player-track">
+              <span class="player-track-marquee">
+                <span class="player-track-copy">Выберите трек</span>
+                <span class="player-track-copy" aria-hidden="true">Выберите трек</span>
+              </span>
+            </p>
+            <div class="player-progress">
+              <span id="player-current">0:00</span>
+              <input id="player-seek" type="range" min="0" max="100" value="0" aria-label="Позиция трека">
+              <span id="player-duration">0:00</span>
+            </div>
+            <div class="player-controls">
+              <button type="button" id="player-prev" aria-label="Предыдущий трек">&#9664;&#9664;</button>
+              <button type="button" id="player-play" class="player-play" aria-label="Воспроизвести">&#9654;</button>
+              <button type="button" id="player-next" aria-label="Следующий трек">&#9654;&#9654;</button>
+            </div>
+            <label class="player-volume">
+              <span>Vol.</span>
+              <input id="player-volume" type="range" min="0" max="100" step="1" value="3" aria-label="Громкость">
+            </label>
+          </div>
         </div>
-        <div class="player-controls">
-          <button type="button" id="player-prev" aria-label="Предыдущий трек">&#9664;&#9664;</button>
-          <button type="button" id="player-play" class="player-play" aria-label="Воспроизвести">&#9654;</button>
-          <button type="button" id="player-next" aria-label="Следующий трек">&#9654;&#9654;</button>
-        </div>
-        <label class="player-volume">
-          <span>Vol.</span>
-          <input id="player-volume" type="range" min="0" max="100" step="1" value="3" aria-label="Громкость">
-        </label>
       </section>
     </aside>
 

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+
+  </header>
+  <main>
+    <aside class="left-column" aria-label="Навигация и плеер">
+      <nav class="sidebar-navigation" aria-label="Основная навигация">
+        <ul>
+          <li><a href="#home" role="tab" aria-controls="home" aria-current="location">Главная</a></li>
+          <li><a href="#history" role="tab" aria-controls="history">История</a></li>
+          <li><a href="#hierarchy" role="tab" aria-controls="hierarchy">Иерархия</a></li>
+          <li><a href="#leaders" role="tab" aria-controls="leaders">Лидерки</a></li>
+          <li><a href="#information" role="tab" aria-controls="information">Информация</a></li>
+          <li class="mobile-news-tab"><a href="#news" role="tab" aria-controls="news">Новости</a></li>
+        </ul>
+      </nav>
+
+      <section class="music-player" aria-label="Музыкальный плеер">
+        <audio id="audio-player"></audio>
+        <h2>Радио</h2>
+        <p class="player-track" id="player-track">
+          <span class="player-track-marquee">
+            <span class="player-track-copy">Выберите трек</span>
+            <span class="player-track-copy" aria-hidden="true">Выберите трек</span>
+          </span>
+        </p>
+        <div class="player-progress">
+          <span id="player-current">0:00</span>
+          <input id="player-seek" type="range" min="0" max="100" value="0" aria-label="Позиция трека">
+          <span id="player-duration">0:00</span>
+        </div>
+        <div class="player-controls">
+          <button type="button" id="player-prev" aria-label="Предыдущий трек">&#9664;&#9664;</button>
+          <button type="button" id="player-play" class="player-play" aria-label="Воспроизвести">&#9654;</button>
+          <button type="button" id="player-next" aria-label="Следующий трек">&#9654;&#9654;</button>
+        </div>
+        <label class="player-volume">
+          <span>Vol.</span>
+          <input id="player-volume" type="range" min="0" max="100" step="1" value="3" aria-label="Громкость">
+        </label>
+      </section>
+    </aside>
+
+    <section class="content-column" aria-label="Разделы сайта">
+      <section id="home" class="page-section" role="tabpanel" aria-label="Главная">
+        <h2>Главная</h2>
+      </section>
+      <section id="history" class="page-section" role="tabpanel" aria-label="История" hidden>
+        <h2>История</h2>
+      </section>
+      <section id="hierarchy" class="page-section" role="tabpanel" aria-label="Иерархия" hidden>
+        <h2>Иерархия</h2>
+      </section>
+      <section id="leaders" class="page-section" role="tabpanel" aria-label="Лидерки" hidden>
+        <h2>Лидерки</h2>
+      </section>
+      <section id="information" class="page-section" role="tabpanel" aria-label="Информация" hidden>
+        <h2>Информация</h2>
+      </section>
+      <section id="news" class="page-section mobile-news-panel" role="tabpanel" aria-label="Новости" hidden>
+        <h2>Новости</h2>
+      </section>
+    </section>
+
+    <aside class="right-column" aria-labelledby="news-heading">
+      <h2 id="news-heading">Новости</h2>
+    </aside>
+  </main>
+  <footer>
+    <div class="footer-wrapper">
+      <p>Follow us via social media:</p>
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="YouTube">
+          <img src="images/iconssocial/youtube.svg" alt="">
+        </a>
+        <a href="https://vk.ru/paleridersmc_erp" aria-label="ВКонтакте">
+          <img src="images/iconssocial/vk.svg" alt="">
+        </a>
+        <a href="https://web.telegram.org/k/" aria-label="Telegram">
+          <img src="images/iconssocial/telegram.svg" alt="">
+        </a>
+        <a href="https://discord.gg/ZVc2YdTyUp" aria-label="Discord">
+          <img src="images/iconssocial/discord.svg" alt="">
+        </a>
+        <a href="https://evolve-rp.su/threads/558296/" aria-label="Evolve">
+          <img src="images/iconssocial/evolve.svg" alt="">
+        </a>
+      </div>
+    </div>
+    <div class="footer-copy-text">(c) paleriders.com All rights reserved.</div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

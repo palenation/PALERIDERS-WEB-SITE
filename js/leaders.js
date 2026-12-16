@@ -193,8 +193,10 @@ fetch("data/leaders.json")
     renderLeaderStats(counts);
     renderLeaderFilters(counts);
     renderLeaderYears();
+    document.dispatchEvent(new CustomEvent("site-leaders-loaded", { detail: leaders }));
   })
   .catch((error) => {
     console.error(error);
     leaderYears.replaceChildren(createLeaderElement("p", "leader-status", "Не удалось загрузить список лидерок."));
+    document.dispatchEvent(new CustomEvent("site-leaders-error"));
   });

@@ -149,8 +149,22 @@
           </section>
         </div>
       </section>
-      <section id="members" class="page-section" role="tabpanel" aria-label="Состав" hidden>
+      <section id="members" class="page-section members-panel" role="tabpanel" aria-label="Состав" hidden>
         <h2>Состав</h2>
+        <div class="members-layout">
+          <section class="members-section" aria-labelledby="members-management-heading">
+            <h3 id="members-management-heading">Должности, структура и управление мотоклубом</h3>
+            <div class="members-groups" id="members-leadership" aria-live="polite">
+              <p class="members-status">Загрузка руководства состава…</p>
+            </div>
+          </section>
+          <section class="members-section" aria-labelledby="members-roster-heading">
+            <h3 id="members-roster-heading">Полный список членов состава</h3>
+            <div class="members-groups" id="members-roster" aria-live="polite">
+              <p class="members-status">Загрузка списка состава…</p>
+            </div>
+          </section>
+        </div>
       </section>
       <section id="leaders" class="page-section leaders-panel" role="tabpanel" aria-label="Лидерки" hidden>
         <h2>Лидерки</h2>
@@ -160,8 +174,48 @@
           <p class="leader-status">Загрузка списка лидерок…</p>
         </div>
       </section>
-      <section id="information" class="page-section" role="tabpanel" aria-label="Информация" hidden>
+      <section id="information" class="page-section information-panel" role="tabpanel" aria-label="Информация" hidden>
         <h2>Информация</h2>
+        <div class="information-layout">
+          <section class="information-card" aria-labelledby="projects-heading">
+            <h3 id="projects-heading">Где мы играем:</h3>
+            <div class="information-project-list">
+              <article class="information-project">
+                <h4>Evolve RolePlay</h4>
+                <ul class="information-project-servers">
+                  <li class="information-project-server" data-server="ERP Saint-Louis">
+                    <span class="information-project-server-name">Saint-Louis</span>
+                    <span class="project-status" aria-live="polite">Загрузка</span>
+                  </li>
+                </ul>
+              </article>
+              <article class="information-project">
+                <h4>Samp RolePlay</h4>
+                <ul class="information-project-servers">
+                  <li class="information-project-server" data-server="SRP Legacy">
+                    <span class="information-project-server-name">Legacy</span>
+                    <span class="project-status" aria-live="polite">Загрузка</span>
+                  </li>
+                  <li class="information-project-server" data-server="SRP Home">
+                    <span class="information-project-server-name">Home</span>
+                    <span class="project-status" aria-live="polite">Загрузка</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </section>
+          <section class="information-card" aria-labelledby="current-leader-heading">
+            <h3 id="current-leader-heading">Текущий лидер</h3>
+            <p class="current-leader-name" id="current-leader" aria-live="polite">Загрузка данных лидерок…</p>
+            <p class="current-leader-period" id="current-leader-period"></p>
+          </section>
+          <section class="information-card" id="rest-card" aria-labelledby="rest-heading" hidden>
+            <h3 id="rest-heading">Отдых</h3>
+            <div class="rest-list" id="rest-list" aria-live="polite">
+              <p class="information-status">Загрузка информации об отдыхе…</p>
+            </div>
+          </section>
+        </div>
       </section>
       <section id="news" class="page-section mobile-news-panel" role="tabpanel" aria-label="Новости" hidden>
         <h2>Новости</h2>
@@ -218,6 +272,8 @@
   </footer>
   <script src="js/main.js" defer></script>
   <script src="js/leaders.js" defer></script>
+  <script src="js/members.js" defer></script>
+  <script src="js/information.js" defer></script>
   <script src="js/news.js" defer></script>
 </body>
 </html>

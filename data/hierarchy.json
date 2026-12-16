@@ -1,39 +1,79 @@
 {
   "president": {
-    "nickname": "Kwenyt Joestar"
+    "nickname": "Kwenyt Joestar",
+    "flag": "russia"
   },
   "officers": [
     {
       "nickname": "Arthas Blueberry",
-      "position": "Secretary"
+      "position": "Secretary",
+      "flag": "russia"
     },
     {
       "nickname": "Tima Mafizik",
-      "position": "Chaplain"
+      "position": "Chaplain",
+      "flag": "russia"
     },
     {
       "nickname": "Timoha Epta",
-      "position": "Vice-pres"
+      "position": "Vice-pres",
+      "flag": "belarus"
     },
     {
       "nickname": "Devover Dream",
-      "position": "Vice-pres"
+      "position": "Vice-pres",
+      "flag": "jenya"
     },
     {
       "nickname": "Tawerqa Delarosa",
-      "position": "Sgt-at-Arms"
+      "position": "Sgt-at-Arms",
+      "flag": "russia"
     },
     {
       "nickname": "Maxim Samovar",
-      "position": "Sgt-at-Arms"
+      "position": "Sgt-at-Arms",
+      "flag": "russia"
     },
     {
       "nickname": "Au Auj",
-      "position": "Enforcer"
+      "position": "Enforcer",
+      "flag": "ukraine"
+    }
+  ],
+  "founders": [
+    {
+      "nickname": "Arthas Blueberry",
+      "flag": "russia"
+    },
+    {
+      "nickname": "Nikita Denikin",
+      "flag": "imperial_russian"
+    },
+    {
+      "nickname": "Withnobrain Shooter",
+      "flag": "russia"
+    },
+    {
+      "nickname": "Roman Kraus",
+      "flag": "russia"
+    },
+    {
+      "nickname": "Spring Blueberry",
+      "flag": "russia"
+    },
+    {
+      "nickname": "Joji Connors",
+      "flag": "russia"
     }
   ],
   "chaplains": [
-    "Tima Mafizik",
-    "Aang Costello"
+    {
+      "nickname": "Tima Mafizik",
+      "flag": "russia"
+    },
+    {
+      "nickname": "Aang Costello",
+      "flag": "russia"
+    }
   ]
 }

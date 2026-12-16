@@ -342,6 +342,8 @@ main > * {
 
 .media-library {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
   gap: 22px;
 }
 
@@ -390,7 +392,7 @@ main > * {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 420px;
+  max-height: 320px;
   object-fit: contain;
 }
 

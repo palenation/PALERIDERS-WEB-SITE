@@ -11,6 +11,7 @@
   --color-background: #0c0b09;
   --color-text: #c7c5c0;
   --color-accent: #b7a27b;
+  --color-selection: #e53935;
   --color-border: rgba(183, 162, 123, 0.38);
   --site-width: 1150px;
 }
@@ -130,11 +131,23 @@ main > * {
   text-shadow: 1px 1px #000;
 }
 
-.sidebar-navigation a:hover,
-.sidebar-navigation a:focus-visible,
-.sidebar-navigation a[aria-current="location"] {
-  background: rgba(183, 162, 123, 0.12);
+.sidebar-navigation a:hover {
+  border-color: var(--color-accent);
+  background: rgba(183, 162, 123, 0.08);
   color: var(--color-accent);
+}
+
+.sidebar-navigation a:focus-visible {
+  outline: 1px solid var(--color-selection);
+  outline-offset: 2px;
+}
+
+.sidebar-navigation a[aria-current="page"] {
+  border-color: rgba(229, 57, 53, 0.78);
+  background: rgba(229, 57, 53, 0.17);
+  box-shadow: 0 0 10px rgba(229, 57, 53, 0.3);
+  color: var(--color-selection);
+  text-shadow: 0 0 8px rgba(229, 57, 53, 0.45), 1px 1px #000;
 }
 
 .mobile-news-tab {

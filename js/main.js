@@ -196,7 +196,11 @@ function activateTab(tabId) {
 
   tabLinks.forEach((link) => {
     const isActive = link.getAttribute("aria-controls") === activeId;
-    link.toggleAttribute("aria-current", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
 
   tabPanels.forEach((panel) => {

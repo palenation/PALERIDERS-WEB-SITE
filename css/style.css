@@ -554,6 +554,33 @@ main > * {
   box-shadow: 0 0 8px rgba(229, 57, 53, 0.16);
 }
 
+.leader-filter-all {
+  --leader-filter-color: #f3d46f;
+  --leader-filter-tint: rgba(243, 212, 111, 0.14);
+  --leader-filter-glow: rgba(243, 212, 111, 0.16);
+}
+
+.leader-filter-srp {
+  --leader-filter-color: #4f91e8;
+  --leader-filter-tint: rgba(79, 145, 232, 0.16);
+  --leader-filter-glow: rgba(79, 145, 232, 0.2);
+}
+
+.leader-filter-special {
+  --leader-filter-color: #d7b35c;
+  --leader-filter-tint: rgba(215, 179, 92, 0.16);
+  --leader-filter-glow: rgba(215, 179, 92, 0.18);
+}
+
+.leader-filter-all.is-custom-active,
+.leader-filter-srp.is-custom-active,
+.leader-filter-special.is-custom-active {
+  border-color: var(--leader-filter-color);
+  color: var(--leader-filter-color);
+  background: var(--leader-filter-tint);
+  box-shadow: 0 0 8px var(--leader-filter-glow);
+}
+
 .leader-filter:focus-visible {
   outline: 1px solid var(--color-selection);
   outline-offset: 2px;

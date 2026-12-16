@@ -11,6 +11,7 @@ const leaderFilterOptions = [
 
 let leaders = [];
 let activeLeaderFilter = "all";
+let hasSelectedLeaderFilter = false;
 
 function createLeaderElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -79,12 +80,14 @@ function renderLeaderFilters(counts) {
   leaderFilterOptions.forEach((option) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "leader-filter";
+    button.className = `leader-filter leader-filter-${option.id}`;
     button.classList.toggle("is-active", option.id === activeLeaderFilter);
+    button.classList.toggle("is-custom-active", hasSelectedLeaderFilter && option.id === activeLeaderFilter);
     button.setAttribute("aria-pressed", String(option.id === activeLeaderFilter));
     button.textContent = `${option.label} (${countsByFilter[option.id]})`;
     button.addEventListener("click", () => {
       activeLeaderFilter = option.id;
+      hasSelectedLeaderFilter = true;
       renderLeaderFilters(counts);
       renderLeaderYears();
     });

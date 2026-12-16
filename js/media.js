@@ -26,6 +26,10 @@ function safeMediaImageUrl(path) {
   }
 }
 
+window.PaleRidersMedia = Object.freeze({
+  safeImageUrl: safeMediaImageUrl
+});
+
 function getMediaText(value) {
   return typeof value === "string" ? value.trim() : "";
 }
@@ -162,12 +166,6 @@ function renderMedia(items) {
 
   mediaLibrary.replaceChildren(...groups);
 }
-
-document.addEventListener("site-tab-changing", (event) => {
-  if (event.detail !== "media") {
-    window.PaleRidersYouTube.resetPlayers(mediaLibrary);
-  }
-});
 
 fetch("content/media.json")
   .then((response) => {

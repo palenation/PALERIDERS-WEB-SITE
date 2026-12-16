@@ -442,6 +442,53 @@ main > * {
   margin: 0;
 }
 
+.history-status {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.history-media {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.history-media-image-link {
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.history-media-image-link:focus-visible {
+  outline: 2px solid var(--color-selection);
+  outline-offset: 2px;
+}
+
+.history-media-image-link img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+.history-media figcaption {
+  color: rgba(199, 197, 192, 0.78);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.history-media .youtube-video-player {
+  width: 100%;
+  margin: 0 auto;
+}
+
 .history-content > h3 {
   margin: 4px 0 0;
   color: var(--color-accent);

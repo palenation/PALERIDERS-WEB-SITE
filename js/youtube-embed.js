@@ -89,16 +89,22 @@
     return player;
   }
 
-  function resetPlayers(container) {
-    container.querySelectorAll(".youtube-video-player iframe").forEach((iframe) => {
-      const player = iframe.closest(".youtube-video-player");
-      player.replaceChildren(createPreview(player.dataset.videoId, player.dataset.videoTitle));
-    });
+  function resetPlayer(player) {
+    player.replaceChildren(createPreview(player.dataset.videoId, player.dataset.videoTitle));
   }
+
+  document.addEventListener("site-tab-changing", (event) => {
+    document.querySelectorAll(".youtube-video-player iframe").forEach((iframe) => {
+      const player = iframe.closest(".youtube-video-player");
+      const panel = player.closest(".content-column [role='tabpanel']");
+      if (panel && panel.id !== event.detail) {
+        resetPlayer(player);
+      }
+    });
+  });
 
   window.PaleRidersYouTube = Object.freeze({
     getVideoId,
-    createPlayer,
-    resetPlayers
+    createPlayer
   });
 })();

@@ -215,6 +215,7 @@ function showContextPanel(panelId) {
     return false;
   }
 
+  document.dispatchEvent(new CustomEvent("site-tab-changing", { detail: panelId }));
   tabLinks.forEach((link) => link.removeAttribute("aria-current"));
   tabPanels.forEach((panel) => {
     panel.hidden = panel !== activePanel;

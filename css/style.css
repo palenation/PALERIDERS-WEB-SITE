@@ -93,7 +93,7 @@ main > * {
 
 .left-column {
   display: grid;
-  grid-template-rows: minmax(220px, 1.2fr) minmax(190px, 0.8fr);
+  grid-template-rows: minmax(220px, 1.35fr) minmax(190px, 0.65fr);
   gap: 16px;
   border: 0 !important;
   overflow: hidden;
@@ -744,6 +744,102 @@ main > * {
   line-height: 1.5;
 }
 
+.hierarchy-panel {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.hierarchy-panel > h2 {
+  margin: 0 0 14px;
+  color: var(--color-text);
+  font-size: 1.15rem;
+}
+
+.hierarchy-intro {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--color-selection);
+  background: rgba(183, 162, 123, 0.07);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.hierarchy-sections,
+.hierarchy-roles {
+  display: grid;
+  gap: 10px;
+}
+
+.hierarchy-section {
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.hierarchy-section > h3 {
+  margin: 0 0 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-accent);
+  font-size: 0.88rem;
+}
+
+.hierarchy-role {
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid rgba(183, 162, 123, 0.24);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.hierarchy-role h4 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-size: 0.75rem;
+}
+
+.hierarchy-role h4 span {
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.hierarchy-role h4:not(:first-child) {
+  margin-top: 12px;
+}
+
+.hierarchy-role p,
+.hierarchy-role ul {
+  margin: 0;
+  font-size: 0.67rem;
+  line-height: 1.55;
+}
+
+.hierarchy-role p + ul {
+  margin-top: 5px;
+}
+
+.hierarchy-role ul + h4 {
+  margin-top: 12px;
+}
+
+.hierarchy-role ul {
+  padding-left: 18px;
+}
+
+.hierarchy-role li + li {
+  margin-top: 2px;
+}
+
+.hierarchy-role li::marker {
+  color: var(--color-selection);
+}
+
+.hierarchy-role em {
+  color: var(--color-accent);
+  font-style: normal;
+}
+
 @media (min-width: 761px) {
   .sidebar-heading {
     display: block;
@@ -1073,9 +1169,8 @@ a {
   }
 
   .sidebar-navigation ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }
 
@@ -1084,7 +1179,17 @@ a {
   }
 
   .sidebar-navigation a {
-    padding: 6px 8px;
+    display: flex;
+    min-height: 32px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  .mobile-news-tab {
+    grid-column: 2;
   }
 
   .page-section {
@@ -1092,6 +1197,10 @@ a {
   }
 
   .leaders-panel {
+    padding: 20px 14px;
+  }
+
+  .hierarchy-panel {
     padding: 20px 14px;
   }
 

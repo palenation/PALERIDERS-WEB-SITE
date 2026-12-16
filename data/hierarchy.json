@@ -1,0 +1,39 @@
+{
+  "president": {
+    "nickname": "Kwenyt Joestar"
+  },
+  "officers": [
+    {
+      "nickname": "Arthas Blueberry",
+      "position": "Secretary"
+    },
+    {
+      "nickname": "Tima Mafizik",
+      "position": "Chaplain"
+    },
+    {
+      "nickname": "Timoha Epta",
+      "position": "Vice-pres"
+    },
+    {
+      "nickname": "Devover Dream",
+      "position": "Vice-pres"
+    },
+    {
+      "nickname": "Tawerqa Delarosa",
+      "position": "Sgt-at-Arms"
+    },
+    {
+      "nickname": "Maxim Samovar",
+      "position": "Sgt-at-Arms"
+    },
+    {
+      "nickname": "Au Auj",
+      "position": "Enforcer"
+    }
+  ],
+  "chaplains": [
+    "Tima Mafizik",
+    "Aang Costello"
+  ]
+}

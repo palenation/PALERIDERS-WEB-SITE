@@ -193,6 +193,7 @@ const tabPanels = Array.from(document.querySelectorAll('.content-column [role="t
 
 function activateTab(tabId) {
   const activeId = tabPanels.some((panel) => panel.id === tabId) ? tabId : "home";
+  document.dispatchEvent(new CustomEvent("site-tab-changing", { detail: activeId }));
 
   tabLinks.forEach((link) => {
     const isActive = link.getAttribute("aria-controls") === activeId;
@@ -207,6 +208,22 @@ function activateTab(tabId) {
     panel.hidden = panel.id !== activeId;
   });
 }
+
+function showContextPanel(panelId) {
+  const activePanel = tabPanels.find((panel) => panel.id === panelId);
+  if (!activePanel) {
+    return false;
+  }
+
+  tabLinks.forEach((link) => link.removeAttribute("aria-current"));
+  tabPanels.forEach((panel) => {
+    panel.hidden = panel !== activePanel;
+  });
+  return true;
+}
+
+window.activateSiteTab = activateTab;
+window.showContextPanel = showContextPanel;
 
 tabLinks.forEach((link) => {
   link.addEventListener("click", () => {

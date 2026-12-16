@@ -1,8 +1,11 @@
 const desktopNewsList = document.querySelector("#desktop-news-list");
 const mobileNewsList = document.querySelector("#mobile-news-list");
+const mobileNewsPanel = document.querySelector("#news");
+const inlineNewsArticle = document.querySelector("#news-inline-article");
 const newsDialog = document.querySelector("#news-dialog");
 const newsDialogContent = document.querySelector("#news-dialog-content");
 const newsDialogClose = document.querySelector(".news-dialog-close");
+let previousPanelId = null;
 
 function createNewsStatus(message) {
   const status = document.createElement("p");
@@ -70,7 +73,7 @@ function createNewsDate(value, className) {
   return date;
 }
 
-function createNewsCard(article) {
+function createNewsCard(article, list) {
   const card = document.createElement("button");
   card.type = "button";
   card.className = "news-card";
@@ -108,7 +111,7 @@ function createNewsCard(article) {
   }
 
   card.append(copy);
-  card.addEventListener("click", () => openNewsArticle(article));
+  card.addEventListener("click", () => openInlineNewsArticle(article, list));
   return card;
 }
 
@@ -124,12 +127,30 @@ function appendNewsParagraphs(container, text) {
     });
 }
 
-function openNewsArticle(article) {
+function createNewsArticle(article, isInline = false) {
   const articleElement = document.createElement("article");
   articleElement.className = "news-article";
 
+  if (isInline) {
+    const actions = document.createElement("div");
+    actions.className = "news-inline-actions";
+
+    const expandButton = document.createElement("button");
+    expandButton.type = "button";
+    expandButton.textContent = "Открыть на весь экран";
+    expandButton.addEventListener("click", () => openNewsDialog(article));
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.textContent = "Закрыть новость";
+    closeButton.addEventListener("click", () => closeInlineNewsArticle());
+
+    actions.append(expandButton, closeButton);
+    articleElement.append(actions);
+  }
+
   const title = document.createElement("h2");
-  title.id = "news-dialog-title";
+  title.id = isInline ? "news-inline-article-title" : "news-dialog-title";
   title.textContent = article.title;
   articleElement.append(title, createNewsDate(article.date, ""));
 
@@ -211,7 +232,51 @@ function openNewsArticle(article) {
     articleElement.append(linksSection);
   }
 
-  newsDialogContent.replaceChildren(articleElement);
+  return articleElement;
+}
+
+function openInlineNewsArticle(article, sourceList) {
+  const articleAlreadyOpen = !inlineNewsArticle.hidden;
+  if (!articleAlreadyOpen) {
+    if (sourceList === mobileNewsList) {
+      previousPanelId = "news";
+    } else {
+      const activePanel = document.querySelector(".content-column [role='tabpanel']:not([hidden])");
+      previousPanelId = activePanel && activePanel.id !== "news" ? activePanel.id : "home";
+      if (!window.showContextPanel("news")) {
+        previousPanelId = null;
+        return;
+      }
+    }
+  }
+
+  mobileNewsList.hidden = true;
+  inlineNewsArticle.replaceChildren(createNewsArticle(article, true));
+  inlineNewsArticle.hidden = false;
+  mobileNewsPanel.classList.add("is-article-open");
+  mobileNewsPanel.setAttribute("aria-label", `Новость: ${article.title}`);
+}
+
+function closeInlineNewsArticle(restorePreviousPanel = true) {
+  if (inlineNewsArticle.hidden) {
+    return;
+  }
+
+  inlineNewsArticle.hidden = true;
+  inlineNewsArticle.replaceChildren();
+  mobileNewsList.hidden = false;
+  mobileNewsPanel.classList.remove("is-article-open");
+  mobileNewsPanel.setAttribute("aria-label", "Новости");
+
+  const panelToRestore = previousPanelId;
+  previousPanelId = null;
+  if (restorePreviousPanel && panelToRestore && panelToRestore !== "news") {
+    window.activateSiteTab(panelToRestore);
+  }
+}
+
+function openNewsDialog(article) {
+  newsDialogContent.replaceChildren(createNewsArticle(article));
   newsDialog.setAttribute("aria-labelledby", "news-dialog-title");
   newsDialog.showModal();
   newsDialog.scrollTop = 0;
@@ -228,9 +293,13 @@ function renderNews(articles) {
   }
 
   [desktopNewsList, mobileNewsList].forEach((list) => {
-    list.replaceChildren(...visibleArticles.map(createNewsCard));
+    list.replaceChildren(...visibleArticles.map((article) => createNewsCard(article, list)));
   });
 }
+
+document.addEventListener("site-tab-changing", () => {
+  closeInlineNewsArticle(false);
+});
 
 newsDialogClose.addEventListener("click", () => newsDialog.close());
 newsDialog.addEventListener("click", (event) => {

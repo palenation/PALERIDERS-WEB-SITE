@@ -1,0 +1,14 @@
+[
+  {
+    "type": "image",
+    "title": "Первые участники Palenation",
+    "caption": "Скриншот игровой таблички первых участников мотоклуба.",
+    "src": "images/news/image.png",
+    "alt": "Игровая табличка First 6 of Palenation с именами первых участников"
+  },
+  {
+    "type": "youtube",
+    "title": "Тестовый видосик",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  }
+]

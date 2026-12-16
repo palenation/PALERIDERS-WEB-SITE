@@ -20,6 +20,7 @@
           <li><a href="#hierarchy" role="tab" aria-controls="hierarchy">Иерархия</a></li>
           <li><a href="#members" role="tab" aria-controls="members">Состав</a></li>
           <li><a href="#leaders" role="tab" aria-controls="leaders">Лидерки</a></li>
+          <li><a href="#media" role="tab" aria-controls="media">Медиатека</a></li>
           <li class="mobile-news-tab"><a href="#news" role="tab" aria-controls="news">Новости</a></li>
         </ul>
       </nav>
@@ -292,6 +293,12 @@
           <p class="leader-status">Загрузка списка лидерок…</p>
         </div>
       </section>
+      <section id="media" class="page-section media-panel" role="tabpanel" aria-label="Медиатека" hidden>
+        <h2>Медиатека</h2>
+        <div class="media-library" id="media-library" aria-live="polite">
+          <p class="media-status">Загрузка медиатеки…</p>
+        </div>
+      </section>
       <section id="news" class="page-section mobile-news-panel" role="tabpanel" aria-label="Новости" hidden>
         <h2>Новости</h2>
         <div class="news-feed" id="mobile-news-feed">
@@ -349,6 +356,8 @@
   <script src="js/leaders.js" defer></script>
   <script src="js/members.js" defer></script>
   <script src="js/information.js" defer></script>
+  <script src="js/youtube-embed.js" defer></script>
   <script src="js/news.js" defer></script>
+  <script src="js/media.js" defer></script>
 </body>
 </html>

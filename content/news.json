@@ -38,5 +38,19 @@
       }
     ],
     "published": true
+  },
+  {
+    "id": "videoteset1",
+    "title": "тестовый видосик",
+    "date": "2026-12-16",
+    "summary": "Проверка работосопособности воспроизведения видеоматериалов",
+    "body": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "links": [
+      {
+        "label": "youtube",
+        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      }
+    ],
+    "published": true
   }
 ]

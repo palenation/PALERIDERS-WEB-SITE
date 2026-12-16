@@ -1,5 +1,4 @@
-const currentLeader = document.querySelector("#current-leader");
-const currentLeaderPeriod = document.querySelector("#current-leader-period");
+const currentLeaders = document.querySelector("#current-leaders");
 const restCard = document.querySelector("#rest-card");
 const restList = document.querySelector("#rest-list");
 const projectServerRows = Array.from(document.querySelectorAll(".information-project-server"));
@@ -53,18 +52,34 @@ function renderCurrentLeader(entries) {
 
   const activeEntries = entries.filter((entry) => Array.isArray(entry.badges) && entry.badges.includes("ACTIVE"));
   updateProjectStatuses(new Set(activeEntries.map((entry) => entry.server).filter(Boolean)));
-  const activeLeader = activeEntries[0];
-  if (!activeLeader) {
-    currentLeader.textContent = "Активный лидер не указан";
-    currentLeaderPeriod.textContent = "";
+  if (!activeEntries.length) {
+    currentLeaders.replaceChildren(createInformationElement("p", "information-status", "Активный лидер не указан."));
     return false;
   }
-  if (!activeLeader.name || !activeLeader.period) {
-    throw new TypeError("В записи ACTIVE отсутствует ник или период лидерства.");
-  }
 
-  currentLeader.textContent = `${activeLeader.name} (#${String(activeLeader.number).padStart(2, "0")})`;
-  currentLeaderPeriod.textContent = formatLeaderPeriod(activeLeader.period);
+  const fragment = document.createDocumentFragment();
+  activeEntries.forEach((entry) => {
+    if (!entry.name || !entry.period || !entry.server || !Number.isFinite(entry.number)) {
+      throw new TypeError("В записи ACTIVE отсутствуют ник, номер, сервер или период лидерства.");
+    }
+
+    const item = document.createElement("article");
+    item.className = "current-leader-entry";
+    item.append(
+      createInformationElement(
+        "p",
+        "current-leader-name",
+        `${entry.name} (#${String(entry.number).padStart(2, "0")})`
+      ),
+      createInformationElement(
+        "p",
+        "current-leader-details",
+        `${entry.server} · ${formatLeaderPeriod(entry.period)}`
+      )
+    );
+    fragment.append(item);
+  });
+  currentLeaders.replaceChildren(fragment);
   return true;
 }
 
@@ -136,10 +151,11 @@ document.addEventListener("site-leaders-loaded", (event) => {
   try {
     hasActiveLeader = renderCurrentLeader(event.detail);
   } catch (error) {
-    console.error("Не удалось обновить информацию о текущем лидере.", error);
+    console.error("Не удалось обновить информацию об активных лидерках.", error);
     leaderDataFailed = true;
-    currentLeader.textContent = "Не удалось загрузить данные о лидере";
-    currentLeaderPeriod.textContent = "";
+    currentLeaders.replaceChildren(
+      createInformationElement("p", "information-status", "Не удалось загрузить данные о лидерках.")
+    );
     updateProjectStatuses(new Set(), true);
   }
   updateRestCard();
@@ -148,8 +164,9 @@ document.addEventListener("site-leaders-loaded", (event) => {
 document.addEventListener("site-leaders-error", () => {
   leaderDataLoaded = true;
   leaderDataFailed = true;
-  currentLeader.textContent = "Не удалось загрузить данные о лидере";
-  currentLeaderPeriod.textContent = "";
+  currentLeaders.replaceChildren(
+    createInformationElement("p", "information-status", "Не удалось загрузить данные о лидерках.")
+  );
   updateProjectStatuses(new Set(), true);
   updateRestCard();
 });

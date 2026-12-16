@@ -49,11 +49,6 @@ const rosterGroupDetails = [
     key: "fullpatchMembers",
     title: "FULLPATCH MEMBERS",
     description: "Члены мотоклуба, заслужившие право быть бледным всадником, основной боевой состав."
-  },
-  {
-    key: "prospects",
-    title: "PROSPECT",
-    description: "Проспекты, новые люди в клубе, пробивающиеся наверх."
   }
 ];
 
@@ -139,10 +134,22 @@ function renderMemberGroups(container, details, data) {
   container.replaceChildren(fragment);
 }
 
+function renderFinalMember(container, member) {
+  if (!member || !member.nickname) {
+    throw new TypeError("Не задан участник для отдельного отображения.");
+  }
+
+  const list = document.createElement("ul");
+  list.className = "member-list member-final-list";
+  list.append(createMemberItem(member));
+  container.append(list);
+}
+
 Promise.all([loadMemberConfig("data/hierarchy.json"), loadMemberConfig("data/members.json")])
   .then(([hierarchy, roster]) => {
     renderMemberGroups(membersLeadership, hierarchyGroupDetails, hierarchy);
     renderMemberGroups(membersRoster, rosterGroupDetails, roster);
+    renderFinalMember(membersRoster, roster.specialMember);
   })
   .catch((error) => {
     console.error("Не удалось отобразить состав мотоклуба.", error);

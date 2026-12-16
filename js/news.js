@@ -74,6 +74,25 @@ function formatNewsDate(value) {
   }).format(date);
 }
 
+function getLocalDateValue() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function createNewsNewBadge(value) {
+  if (value !== getLocalDateValue()) {
+    return null;
+  }
+
+  const badge = document.createElement("span");
+  badge.className = "news-new-badge";
+  badge.textContent = "Новое";
+  return badge;
+}
+
 function createNewsDate(value, className) {
   const date = document.createElement("time");
   date.className = className;
@@ -105,7 +124,14 @@ function createNewsCard(article, list) {
 
   const copy = document.createElement("span");
   copy.className = "news-card-copy";
-  copy.append(createNewsDate(article.date, ""));
+  const meta = document.createElement("span");
+  meta.className = "news-card-meta";
+  meta.append(createNewsDate(article.date, ""));
+  const badge = createNewsNewBadge(article.date);
+  if (badge) {
+    meta.append(badge);
+  }
+  copy.append(meta);
 
   const title = document.createElement("span");
   title.className = "news-card-title";
@@ -183,7 +209,14 @@ function createNewsArticle(article, isInline = false) {
   const title = document.createElement("h2");
   title.id = isInline ? "news-inline-article-title" : "news-dialog-title";
   title.textContent = article.title;
-  articleElement.append(title, createNewsDate(article.date, ""));
+  const meta = document.createElement("div");
+  meta.className = "news-article-meta";
+  meta.append(createNewsDate(article.date, ""));
+  const badge = createNewsNewBadge(article.date);
+  if (badge) {
+    meta.append(badge);
+  }
+  articleElement.append(title, meta);
 
   if (article.summary) {
     const summary = document.createElement("p");

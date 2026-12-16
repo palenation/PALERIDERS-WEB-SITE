@@ -150,16 +150,130 @@ function createNewsCard(article, list) {
   return card;
 }
 
-function appendNewsParagraphs(container, text) {
-  text
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean)
-    .forEach((paragraph) => {
+function appendNewsParagraphs(container, text, articleTitle) {
+  const videoIds = new Set();
+  const paragraphs = typeof text === "string"
+    ? text.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean)
+    : [];
+
+  paragraphs.forEach((paragraph) => {
+    const urlPattern = /https?:\/\/[^\s<>"']+/g;
+    let cursor = 0;
+    let hasVideo = false;
+    let match;
+
+    while ((match = urlPattern.exec(paragraph))) {
+      const videoUrl = match[0].replace(/[),.!?;:]+$/, "");
+      const videoId = getYouTubeVideoId(videoUrl);
+      if (!videoId) {
+        continue;
+      }
+
+      const precedingText = paragraph.slice(cursor, match.index).trim();
+      if (precedingText) {
+        const element = document.createElement("p");
+        element.textContent = precedingText;
+        container.append(element);
+      }
+
+      container.append(createNewsVideoPlayer(videoId, articleTitle));
+      videoIds.add(videoId);
+      cursor = match.index + match[0].length;
+      hasVideo = true;
+    }
+
+    if (!hasVideo) {
       const element = document.createElement("p");
       element.textContent = paragraph;
       container.append(element);
-    });
+      return;
+    }
+
+    const remainingText = paragraph.slice(cursor).trim();
+    if (remainingText && !/^[),.!?;:]+$/.test(remainingText)) {
+      const element = document.createElement("p");
+      element.textContent = remainingText;
+      container.append(element);
+    }
+  });
+
+  return videoIds;
+}
+
+function getYouTubeVideoId(value) {
+  if (typeof value !== "string" || !value.trim()) {
+    return null;
+  }
+
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") {
+      return null;
+    }
+
+    const host = url.hostname.toLowerCase();
+    let videoId = null;
+    if (host === "youtu.be") {
+      videoId = url.pathname.split("/").filter(Boolean)[0];
+    } else if (
+      host === "youtube.com" ||
+      host === "www.youtube.com" ||
+      host === "m.youtube.com" ||
+      host === "music.youtube.com" ||
+      host === "youtube-nocookie.com" ||
+      host === "www.youtube-nocookie.com"
+    ) {
+      if (url.pathname === "/watch") {
+        videoId = url.searchParams.get("v");
+      } else {
+        const pathMatch = url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/);
+        videoId = pathMatch ? pathMatch[1] : null;
+      }
+    }
+
+    return /^[A-Za-z0-9_-]{11}$/.test(videoId || "") ? videoId : null;
+  } catch {
+    return null;
+  }
+}
+
+function createNewsVideoPlayer(videoId, title) {
+  const videoTitle = typeof title === "string" && title.trim()
+    ? title
+    : "Видео из новости";
+  const player = document.createElement("div");
+  player.className = "news-video-player";
+
+  const preview = document.createElement("button");
+  preview.type = "button";
+  preview.className = "news-video-preview";
+  preview.setAttribute("aria-label", `Воспроизвести видео: ${videoTitle}`);
+
+  const thumbnail = document.createElement("img");
+  thumbnail.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+  thumbnail.alt = "";
+  thumbnail.loading = "lazy";
+  preview.append(thumbnail);
+
+  const playIcon = document.createElement("span");
+  playIcon.className = "news-video-play-icon";
+  playIcon.setAttribute("aria-hidden", "true");
+  playIcon.textContent = "▶";
+  preview.append(playIcon);
+
+  preview.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+    iframe.title = videoTitle;
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+    iframe.allowFullscreen = true;
+    player.replaceChildren(iframe);
+  });
+
+  player.append(preview);
+  return player;
 }
 
 function createNewsIconButton(label, pathData, onClick) {
@@ -236,7 +350,7 @@ function createNewsArticle(article, isInline = false) {
 
   const body = document.createElement("div");
   body.className = "news-article-body";
-  appendNewsParagraphs(body, article.body);
+  const bodyVideoIds = appendNewsParagraphs(body, article.body, article.title);
   articleElement.append(body);
 
   const galleryImages = Array.isArray(article.images) ? article.images : [];
@@ -272,27 +386,51 @@ function createNewsArticle(article, isInline = false) {
   const validLinks = links
     .map((item) => ({
       label: typeof (item && item.label) === "string" ? item.label.trim() : "",
-      url: safeExternalUrl(item && item.url)
+      url: safeExternalUrl(item && item.url),
+      videoId: getYouTubeVideoId(item && item.url)
     }))
     .filter((item) => item.label && item.url);
 
-  if (validLinks.length) {
+  const videoLinks = [];
+  const textLinks = [];
+  const seenVideoIds = new Set(bodyVideoIds);
+  validLinks.forEach((item) => {
+    if (item.videoId) {
+      if (!seenVideoIds.has(item.videoId)) {
+        videoLinks.push(item);
+        seenVideoIds.add(item.videoId);
+      }
+    } else {
+      textLinks.push(item);
+    }
+  });
+
+  if (videoLinks.length || textLinks.length) {
     const linksSection = document.createElement("section");
     linksSection.className = "news-article-links";
     const heading = document.createElement("h3");
     heading.textContent = "Новость на других платформах";
-    const list = document.createElement("ul");
-    validLinks.forEach((item) => {
-      const listItem = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = item.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = item.label;
-      listItem.append(link);
-      list.append(listItem);
+    linksSection.append(heading);
+
+    videoLinks.forEach((item) => {
+      linksSection.append(createNewsVideoPlayer(item.videoId, item.label));
     });
-    linksSection.append(heading, list);
+
+    if (textLinks.length) {
+      const list = document.createElement("ul");
+      textLinks.forEach((item) => {
+        const listItem = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.label;
+        listItem.append(link);
+        list.append(listItem);
+      });
+      linksSection.append(list);
+    }
+
     articleElement.append(linksSection);
   }
 
@@ -408,6 +546,9 @@ newsDialog.addEventListener("click", (event) => {
   if (event.target === newsDialog) {
     newsDialog.close();
   }
+});
+newsDialog.addEventListener("close", () => {
+  newsDialogContent.replaceChildren();
 });
 
 fetch("content/news.json")

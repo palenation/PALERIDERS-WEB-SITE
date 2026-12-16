@@ -1343,14 +1343,19 @@ a {
 
 @media (max-width: 760px) {
   body {
-    grid-template-rows: 180px minmax(0, 1fr) auto;
+    height: auto;
+    min-height: 100vh;
+    grid-template-rows: 180px auto auto;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   main {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
     padding: 12px;
+    overflow: visible;
   }
 
   .mobile-news-tab {
@@ -1365,6 +1370,22 @@ a {
   .left-column {
     grid-template-rows: auto auto;
     gap: 12px;
+    overflow: visible;
+  }
+
+  .content-column {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .page-section,
+  .leaders-panel,
+  .hierarchy-panel,
+  .members-panel,
+  .information-panel {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
   }
 
   .music-player {
@@ -1464,10 +1485,6 @@ a {
     grid-column: 2;
   }
 
-  .page-section {
-    min-height: 100%;
-  }
-
   .leaders-panel {
     padding: 20px 14px;
   }
@@ -1506,9 +1523,15 @@ a {
 
   .mobile-news-panel {
     display: block;
-    height: 100%;
+    height: auto;
     min-height: 0;
-    overflow-y: auto;
+    overflow: visible;
+  }
+
+  .mobile-news-panel.is-article-open {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
   }
 
   .mobile-news-panel h2 {

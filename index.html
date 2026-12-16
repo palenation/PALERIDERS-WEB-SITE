@@ -69,8 +69,13 @@
       <section id="hierarchy" class="page-section" role="tabpanel" aria-label="Иерархия" hidden>
         <h2>Иерархия</h2>
       </section>
-      <section id="leaders" class="page-section" role="tabpanel" aria-label="Лидерки" hidden>
+      <section id="leaders" class="page-section leaders-panel" role="tabpanel" aria-label="Лидерки" hidden>
         <h2>Лидерки</h2>
+        <div class="leader-stats" id="leader-stats" aria-label="Статистика лидерок"></div>
+        <div class="leader-filters" id="leader-filters" role="group" aria-label="Фильтр лидерок"></div>
+        <div class="leader-years" id="leader-years" aria-live="polite">
+          <p class="leader-status">Загрузка списка лидерок…</p>
+        </div>
       </section>
       <section id="information" class="page-section" role="tabpanel" aria-label="Информация" hidden>
         <h2>Информация</h2>
@@ -129,6 +134,7 @@
     <div class="footer-copy-text">(c) paleriders.com All rights reserved.</div>
   </footer>
   <script src="js/main.js" defer></script>
+  <script src="js/leaders.js" defer></script>
   <script src="js/news.js" defer></script>
 </body>
 </html>

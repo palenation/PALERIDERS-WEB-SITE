@@ -172,6 +172,198 @@ main > * {
   overflow-y: auto;
 }
 
+.home-welcome {
+  margin: 0 0 12px;
+  color: var(--color-accent);
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  text-align: center;
+}
+
+.home-hero {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.home-logo {
+  display: block;
+  width: min(180px, 55%);
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(183, 162, 123, 0.28));
+}
+
+.home-tagline {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.home-criteria {
+  margin-top: 12px;
+}
+
+.home-criteria p {
+  margin: 0 0 9px;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.home-criteria > h3 {
+  margin-top: 14px;
+}
+
+.home-criteria-list {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.home-criteria-list li::before {
+  margin-right: 7px;
+  color: var(--color-selection);
+  content: "\00BB";
+}
+
+.home-contacts {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.home-contacts > h3 {
+  margin: 0 0 14px;
+  color: var(--color-accent);
+  font-size: 0.95rem;
+}
+
+.home-contact-grid {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-inline: auto;
+}
+
+.home-contact-grid-president {
+  grid-template-columns: minmax(0, 180px);
+  max-width: 180px;
+}
+
+.home-contact-grid-leadership {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 560px;
+}
+
+.home-contact-grid-officers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-contact-group-title {
+  margin: 16px 0 8px;
+  color: var(--color-accent);
+  font-size: 0.76rem;
+}
+
+.home-contact-card {
+  display: flex;
+  width: 100%;
+  max-width: 180px;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid rgba(183, 162, 123, 0.3);
+  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.24);
+  text-decoration: none;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.home-contact-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 1px solid rgba(183, 162, 123, 0.3);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.home-contact-card:hover,
+.home-contact-card:focus-visible {
+  border-color: rgba(229, 57, 53, 0.78);
+  background: rgba(229, 57, 53, 0.1);
+  box-shadow: 0 0 10px rgba(229, 57, 53, 0.2);
+  transform: translateY(-2px);
+}
+
+.home-contact-card:focus-visible {
+  outline: 1px solid var(--color-selection);
+  outline-offset: 2px;
+}
+
+.home-contact-name {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.home-contact-role {
+  color: var(--color-accent);
+  font-size: 0.6rem;
+}
+
+.history-panel {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.history-panel > h2 {
+  margin: 0 0 14px;
+  color: var(--color-text);
+  font-size: 1.15rem;
+}
+
+.history-content {
+  display: grid;
+  gap: 12px;
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+.history-content p {
+  margin: 0;
+}
+
+.history-content > h3 {
+  margin: 4px 0 0;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+.history-social-links {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.history-social-links a {
+  overflow-wrap: anywhere;
+}
+
 .page-section[hidden] {
   display: none;
 }
@@ -1430,6 +1622,7 @@ a {
   }
 
   .page-section,
+  .history-panel,
   .leaders-panel,
   .hierarchy-panel,
   .members-panel {
@@ -1539,12 +1732,31 @@ a {
     padding: 20px 14px;
   }
 
+  .history-panel {
+    padding: 20px 14px;
+  }
+
   .hierarchy-panel {
     padding: 20px 14px;
   }
 
   .members-panel {
     padding: 20px 14px;
+  }
+
+  .home-contact-grid-leadership {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 360px;
+  }
+
+  .home-contact-grid-leadership .home-contact-card:last-child {
+    grid-column: 1 / -1;
+    width: min(100%, 180px);
+  }
+
+  .home-contact-grid-officers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 360px;
   }
 
   .information-project-list {
@@ -1626,6 +1838,10 @@ a {
 
   .player-toggle-arrow,
   .player-content {
+    transition: none;
+  }
+
+  .home-contact-card {
     transition: none;
   }
 

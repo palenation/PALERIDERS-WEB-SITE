@@ -201,6 +201,33 @@ main > * {
   display: none;
 }
 
+.news-feed[hidden] {
+  display: none;
+}
+
+.news-search {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.3);
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.news-search::placeholder {
+  color: rgba(199, 197, 192, 0.58);
+}
+
+.news-search:focus-visible {
+  border-color: rgba(229, 57, 53, 0.78);
+  outline: 1px solid var(--color-selection);
+  outline-offset: 1px;
+  box-shadow: 0 0 8px rgba(229, 57, 53, 0.18);
+}
+
 .news-status {
   margin: 12px 0;
   color: var(--color-text);

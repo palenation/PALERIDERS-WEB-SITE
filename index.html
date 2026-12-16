@@ -77,8 +77,11 @@
       </section>
       <section id="news" class="page-section mobile-news-panel" role="tabpanel" aria-label="Новости" hidden>
         <h2>Новости</h2>
-        <div class="news-list" id="mobile-news-list" aria-live="polite">
-          <p class="news-status">Загрузка новостей…</p>
+        <div class="news-feed" id="mobile-news-feed">
+          <input class="news-search" id="mobile-news-search" type="search" placeholder="Поиск по новостям" aria-label="Поиск по новостям" autocomplete="off">
+          <div class="news-list" id="mobile-news-list" aria-live="polite">
+            <p class="news-status">Загрузка новостей…</p>
+          </div>
         </div>
         <div class="news-inline-article" id="news-inline-article" hidden></div>
       </section>
@@ -86,8 +89,11 @@
 
     <aside class="right-column" aria-labelledby="news-heading">
       <h2 id="news-heading">Новости</h2>
-      <div class="news-list" id="desktop-news-list" aria-live="polite">
-        <p class="news-status">Загрузка новостей…</p>
+      <div class="news-feed" id="desktop-news-feed">
+        <input class="news-search" id="desktop-news-search" type="search" placeholder="Поиск по новостям" aria-label="Поиск по новостям" autocomplete="off">
+        <div class="news-list" id="desktop-news-list" aria-live="polite">
+          <p class="news-status">Загрузка новостей…</p>
+        </div>
       </div>
     </aside>
   </main>

@@ -1,11 +1,20 @@
 const desktopNewsList = document.querySelector("#desktop-news-list");
 const mobileNewsList = document.querySelector("#mobile-news-list");
+const desktopNewsFeed = document.querySelector("#desktop-news-feed");
+const mobileNewsFeed = document.querySelector("#mobile-news-feed");
+const newsSearchInputs = [
+  document.querySelector("#desktop-news-search"),
+  document.querySelector("#mobile-news-search")
+];
 const mobileNewsPanel = document.querySelector("#news");
 const inlineNewsArticle = document.querySelector("#news-inline-article");
 const newsDialog = document.querySelector("#news-dialog");
 const newsDialogContent = document.querySelector("#news-dialog-content");
 const newsDialogClose = document.querySelector(".news-dialog-close");
 let previousPanelId = null;
+let newsArticles = [];
+let newsSearchTerm = "";
+let newsLoaded = false;
 
 function createNewsStatus(message) {
   const status = document.createElement("p");
@@ -272,7 +281,7 @@ function openInlineNewsArticle(article, sourceList) {
     }
   }
 
-  mobileNewsList.hidden = true;
+  mobileNewsFeed.hidden = true;
   inlineNewsArticle.replaceChildren(createNewsArticle(article, true));
   inlineNewsArticle.hidden = false;
   mobileNewsPanel.classList.add("is-article-open");
@@ -286,7 +295,7 @@ function closeInlineNewsArticle(restorePreviousPanel = true) {
 
   inlineNewsArticle.hidden = true;
   inlineNewsArticle.replaceChildren();
-  mobileNewsList.hidden = false;
+  mobileNewsFeed.hidden = false;
   mobileNewsPanel.classList.remove("is-article-open");
   mobileNewsPanel.setAttribute("aria-label", "Новости");
 
@@ -304,13 +313,37 @@ function openNewsDialog(article) {
   newsDialog.scrollTop = 0;
 }
 
-function renderNews(articles) {
-  const visibleArticles = articles
+function getNewsSearchText(article) {
+  const imageText = Array.isArray(article.images)
+    ? article.images.flatMap((image) => [image && image.alt, image && image.caption])
+    : [];
+  const linkText = Array.isArray(article.links)
+    ? article.links.map((link) => link && link.label)
+    : [];
+
+  return [article.title, article.summary, article.body, article.date, ...imageText, ...linkText]
+    .filter((value) => typeof value === "string")
+    .join(" ")
+    .toLocaleLowerCase("ru-RU");
+}
+
+function renderNews(articles = newsArticles) {
+  newsArticles = articles;
+  const publishedArticles = articles
     .filter((article) => article && article.published === true)
     .sort((first, second) => new Date(second.date) - new Date(first.date));
 
-  if (!visibleArticles.length) {
+  if (!publishedArticles.length) {
     setNewsStatus("Пока новостей нет.");
+    return;
+  }
+
+  const visibleArticles = newsSearchTerm
+    ? publishedArticles.filter((article) => getNewsSearchText(article).includes(newsSearchTerm))
+    : publishedArticles;
+
+  if (!visibleArticles.length) {
+    setNewsStatus("По этому запросу ничего не найдено.");
     return;
   }
 
@@ -318,6 +351,20 @@ function renderNews(articles) {
     list.replaceChildren(...visibleArticles.map((article) => createNewsCard(article, list)));
   });
 }
+
+newsSearchInputs.forEach((input) => {
+  input.addEventListener("input", () => {
+    newsSearchTerm = input.value.trim().toLocaleLowerCase("ru-RU");
+    newsSearchInputs.forEach((searchInput) => {
+      if (searchInput !== input) {
+        searchInput.value = input.value;
+      }
+    });
+    if (newsLoaded) {
+      renderNews();
+    }
+  });
+});
 
 document.addEventListener("site-tab-changing", () => {
   closeInlineNewsArticle(false);
@@ -341,6 +388,7 @@ fetch("content/news.json")
     if (!Array.isArray(articles)) {
       throw new TypeError("Файл новостей должен содержать массив статей.");
     }
+    newsLoaded = true;
     renderNews(articles);
   })
   .catch((error) => {

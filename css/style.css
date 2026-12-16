@@ -166,6 +166,12 @@ main > * {
   padding: 32px;
 }
 
+.home-panel {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .page-section[hidden] {
   display: none;
 }
@@ -995,18 +1001,6 @@ main > * {
   font-size: 0.8rem;
 }
 
-.information-panel {
-  height: 100%;
-  min-height: 0;
-  overflow-y: auto;
-}
-
-.information-panel > h2 {
-  margin: 0 0 14px;
-  color: var(--color-text);
-  font-size: 1.15rem;
-}
-
 .information-layout {
   display: grid;
   gap: 10px;
@@ -1438,11 +1432,14 @@ a {
   .page-section,
   .leaders-panel,
   .hierarchy-panel,
-  .members-panel,
-  .information-panel {
+  .members-panel {
     height: auto;
     min-height: 0;
     overflow: visible;
+  }
+
+  .home-panel {
+    padding: 20px 14px;
   }
 
   .music-player {
@@ -1538,10 +1535,6 @@ a {
     text-align: center;
   }
 
-  .mobile-news-tab {
-    grid-column: 2;
-  }
-
   .leaders-panel {
     padding: 20px 14px;
   }
@@ -1551,10 +1544,6 @@ a {
   }
 
   .members-panel {
-    padding: 20px 14px;
-  }
-
-  .information-panel {
     padding: 20px 14px;
   }
 

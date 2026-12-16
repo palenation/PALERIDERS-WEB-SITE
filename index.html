@@ -20,7 +20,6 @@
           <li><a href="#hierarchy" role="tab" aria-controls="hierarchy">Иерархия</a></li>
           <li><a href="#members" role="tab" aria-controls="members">Состав</a></li>
           <li><a href="#leaders" role="tab" aria-controls="leaders">Лидерки</a></li>
-          <li><a href="#information" role="tab" aria-controls="information">Информация</a></li>
           <li class="mobile-news-tab"><a href="#news" role="tab" aria-controls="news">Новости</a></li>
         </ul>
       </nav>
@@ -61,8 +60,49 @@
     </aside>
 
     <section class="content-column" aria-label="Разделы сайта">
-      <section id="home" class="page-section" role="tabpanel" aria-label="Главная">
+      <section id="home" class="page-section home-panel" role="tabpanel" aria-label="Главная">
         <h2>Главная</h2>
+        <div class="information-layout">
+          <section class="information-card" aria-labelledby="projects-heading">
+            <h3 id="projects-heading">Где мы играем:</h3>
+            <div class="information-project-list">
+              <article class="information-project">
+                <h4>Evolve RolePlay</h4>
+                <ul class="information-project-servers">
+                  <li class="information-project-server" data-server="ERP Saint-Louis">
+                    <span class="information-project-server-name">Saint-Louis</span>
+                    <span class="project-status" aria-live="polite">Загрузка</span>
+                  </li>
+                </ul>
+              </article>
+              <article class="information-project">
+                <h4>Samp RolePlay</h4>
+                <ul class="information-project-servers">
+                  <li class="information-project-server" data-server="SRP Legacy">
+                    <span class="information-project-server-name">Legacy</span>
+                    <span class="project-status" aria-live="polite">Загрузка</span>
+                  </li>
+                  <li class="information-project-server" data-server="SRP Home">
+                    <span class="information-project-server-name">Home</span>
+                    <span class="project-status" aria-live="polite">Загрузка</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </section>
+          <section class="information-card" aria-labelledby="active-leaders-heading">
+            <h3 id="active-leaders-heading">Активные лидерки</h3>
+            <div class="current-leaders" id="current-leaders" aria-live="polite">
+              <p class="information-status">Загрузка данных лидерок…</p>
+            </div>
+          </section>
+          <section class="information-card" id="rest-card" aria-labelledby="rest-heading" hidden>
+            <h3 id="rest-heading">Отдых</h3>
+            <div class="rest-list" id="rest-list" aria-live="polite">
+              <p class="information-status">Загрузка информации об отдыхе…</p>
+            </div>
+          </section>
+        </div>
       </section>
       <section id="history" class="page-section" role="tabpanel" aria-label="История" hidden>
         <h2>История</h2>
@@ -172,50 +212,6 @@
         <div class="leader-filters" id="leader-filters" role="group" aria-label="Фильтр лидерок"></div>
         <div class="leader-years" id="leader-years" aria-live="polite">
           <p class="leader-status">Загрузка списка лидерок…</p>
-        </div>
-      </section>
-      <section id="information" class="page-section information-panel" role="tabpanel" aria-label="Информация" hidden>
-        <h2>Информация</h2>
-        <div class="information-layout">
-          <section class="information-card" aria-labelledby="projects-heading">
-            <h3 id="projects-heading">Где мы играем:</h3>
-            <div class="information-project-list">
-              <article class="information-project">
-                <h4>Evolve RolePlay</h4>
-                <ul class="information-project-servers">
-                  <li class="information-project-server" data-server="ERP Saint-Louis">
-                    <span class="information-project-server-name">Saint-Louis</span>
-                    <span class="project-status" aria-live="polite">Загрузка</span>
-                  </li>
-                </ul>
-              </article>
-              <article class="information-project">
-                <h4>Samp RolePlay</h4>
-                <ul class="information-project-servers">
-                  <li class="information-project-server" data-server="SRP Legacy">
-                    <span class="information-project-server-name">Legacy</span>
-                    <span class="project-status" aria-live="polite">Загрузка</span>
-                  </li>
-                  <li class="information-project-server" data-server="SRP Home">
-                    <span class="information-project-server-name">Home</span>
-                    <span class="project-status" aria-live="polite">Загрузка</span>
-                  </li>
-                </ul>
-              </article>
-            </div>
-          </section>
-          <section class="information-card" aria-labelledby="active-leaders-heading">
-            <h3 id="active-leaders-heading">Активные лидерки</h3>
-            <div class="current-leaders" id="current-leaders" aria-live="polite">
-              <p class="information-status">Загрузка данных лидерок…</p>
-            </div>
-          </section>
-          <section class="information-card" id="rest-card" aria-labelledby="rest-heading" hidden>
-            <h3 id="rest-heading">Отдых</h3>
-            <div class="rest-list" id="rest-list" aria-live="polite">
-              <p class="information-status">Загрузка информации об отдыхе…</p>
-            </div>
-          </section>
         </div>
       </section>
       <section id="news" class="page-section mobile-news-panel" role="tabpanel" aria-label="Новости" hidden>

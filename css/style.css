@@ -355,6 +355,324 @@ main > * {
   overflow-y: auto;
 }
 
+.mods-panel {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.mods-panel > h2 {
+  margin: 0 0 16px;
+  color: var(--color-text);
+  font-size: 1.15rem;
+}
+
+.plugin-list {
+  display: grid;
+  gap: 18px;
+}
+
+.plugin-status {
+  margin: 12px 0;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.plugin-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.plugin-template {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.plugin-template summary {
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.plugin-template summary:hover,
+.plugin-template summary:focus-visible {
+  color: var(--color-text);
+}
+
+.plugin-template .plugin-card {
+  margin-top: 10px;
+}
+
+.plugin-gallery-placeholder {
+  display: grid;
+  width: 100%;
+  min-height: 220px;
+  place-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--color-accent);
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)),
+    repeating-linear-gradient(135deg, rgba(183, 162, 123, 0.08) 0 1px, transparent 1px 12px);
+  text-align: center;
+}
+
+.plugin-gallery-placeholder small {
+  color: rgba(199, 197, 192, 0.75);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.plugin-thumbnail-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--color-accent);
+  background: repeating-linear-gradient(135deg, rgba(183, 162, 123, 0.12) 0 1px, transparent 1px 8px);
+  font-size: 0.65rem;
+}
+
+.plugin-title {
+  margin: 0 0 14px;
+  color: var(--color-accent);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.plugin-gallery {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+}
+
+.plugin-gallery-viewer {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 10px;
+}
+
+.plugin-gallery-frame {
+  display: grid;
+  min-width: 0;
+  min-height: 220px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.plugin-gallery-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(55vh, 480px);
+  object-fit: contain;
+}
+
+.plugin-gallery-arrow,
+.plugin-thumbnail-arrow {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(183, 162, 123, 0.58);
+  color: var(--color-accent);
+  background: rgba(0, 0, 0, 0.55);
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.plugin-gallery-arrow {
+  width: 42px;
+  height: 58px;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.plugin-gallery-arrow:hover:not(:disabled),
+.plugin-gallery-arrow:focus-visible,
+.plugin-thumbnail-arrow:hover:not(:disabled),
+.plugin-thumbnail-arrow:focus-visible {
+  border-color: var(--color-selection);
+  color: var(--color-selection);
+  background: rgba(229, 57, 53, 0.14);
+  box-shadow: 0 0 10px rgba(229, 57, 53, 0.2);
+}
+
+.plugin-gallery-arrow:disabled,
+.plugin-thumbnail-arrow:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.plugin-gallery-counter {
+  margin: 0;
+  color: rgba(199, 197, 192, 0.76);
+  font-size: 0.68rem;
+}
+
+.plugin-thumbnails {
+  display: grid;
+  width: min(100%, 620px);
+  grid-template-columns: 30px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 7px;
+}
+
+.plugin-thumbnail-arrow {
+  width: 30px;
+  height: 42px;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.plugin-thumbnail-viewport {
+  min-width: 0;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+
+.plugin-thumbnail-track {
+  display: flex;
+  width: max-content;
+  gap: 7px;
+}
+
+.plugin-thumbnail {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 56px;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.plugin-thumbnail.is-active {
+  border-color: var(--color-selection);
+  box-shadow: 0 0 8px rgba(229, 57, 53, 0.35);
+}
+
+.plugin-thumbnail:focus-visible {
+  outline: 2px solid var(--color-selection);
+  outline-offset: 2px;
+}
+
+.plugin-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plugin-gallery .plugin-status {
+  width: 100%;
+  padding: 18px;
+  border: 1px dashed var(--color-border);
+  text-align: center;
+}
+
+.plugin-description {
+  margin: 0 0 12px;
+  color: var(--color-text);
+  font-size: 0.76rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.plugin-commands {
+  margin-top: 12px;
+  padding: 9px 11px;
+  border: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.plugin-commands summary {
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.plugin-commands summary:hover,
+.plugin-commands summary:focus-visible {
+  color: var(--color-text);
+}
+
+.plugin-commands ul {
+  display: grid;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding-left: 20px;
+}
+
+.plugin-commands code {
+  color: var(--color-text);
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.plugin-resources {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.plugin-resources h4 {
+  margin: 0 0 8px;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+}
+
+.plugin-resources ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plugin-resource-link {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  height: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+}
+
+.plugin-resource-link:hover,
+.plugin-resource-link:focus-visible {
+  border-color: var(--color-selection);
+  background: rgba(229, 57, 53, 0.1);
+}
+
+.plugin-resource-kind {
+  color: var(--color-accent);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+}
+
+.plugin-resource-label {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
 .media-panel > h2 {
   margin: 0 0 16px;
   color: var(--color-text);
@@ -1862,6 +2180,7 @@ a {
   .page-section,
   .history-panel,
   .media-panel,
+  .mods-panel,
   .leaders-panel,
   .hierarchy-panel,
   .members-panel {

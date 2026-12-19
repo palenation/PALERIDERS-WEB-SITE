@@ -1,0 +1,41 @@
+[
+  {
+    "type": "template",
+    "title": "Paleriders Multitool (PTE)",
+    "example": {
+      "title": "Название скрипта или модификации",
+      "screenshots": [
+        {
+          "placeholder": "Скриншот 1"
+        },
+        {
+          "placeholder": "Скриншот 2"
+        },
+        {
+          "placeholder": "Скриншот 3"
+        }
+      ],
+      "description": "Краткое описание скрипта или модификации.",
+      "commands": [
+        "/название_команды [параметр] — описание команды"
+      ],
+      "resources": [
+        {
+          "type": "download",
+          "label": "Ссылка 1",
+          "url": "https://example.com/download"
+        },
+        {
+          "type": "dependency",
+          "label": "Зависимость",
+          "url": "https://example.com/dependency"
+        },
+        {
+          "type": "download",
+          "label": "Ссылка 2",
+          "url": "https://example.com/another-download"
+        }
+      ]
+    }
+  }
+]

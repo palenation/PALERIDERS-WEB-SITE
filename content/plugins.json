@@ -6,13 +6,16 @@
       "title": "Название скрипта или модификации",
       "screenshots": [
         {
-          "placeholder": "Скриншот 1"
+          "src": "images/media/image.png",
+          "alt": "Игровой скриншот с табличкой первых участников Paleriders"
         },
         {
-          "placeholder": "Скриншот 2"
+          "src": "images/news/AqVLhAW9Ks8tb5mhrOP0sMBl_S8-DnceHRJfYu-9Cq9M9DpLou6XcHNH-75ijiFPp6xbuTV6aBBVjfGLuqyF4KPl.jpg",
+          "alt": "Скриншот игрового состава Paleriders"
         },
         {
-          "placeholder": "Скриншот 3"
+          "src": "images/news/zJ-sm1OnJBBPFpoDO1hOBA4iDcUh65qvCGnt1EBjld5KnTmJx_5q287Oy2s_sw-ncIfoxaET_PZflZTKBsjpHHkx.jpg",
+          "alt": "Игровой кадр Paleriders на экране ноутбука"
         }
       ],
       "description": "Краткое описание скрипта или модификации.",

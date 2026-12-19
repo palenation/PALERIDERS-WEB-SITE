@@ -673,6 +673,15 @@ main > * {
   overflow-wrap: anywhere;
 }
 
+.plugin-authors {
+  margin: 14px 0 0;
+  color: rgba(199, 197, 192, 0.56);
+  font-size: 0.62rem;
+  line-height: 1.4;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
 .media-panel > h2 {
   margin: 0 0 16px;
   color: var(--color-text);

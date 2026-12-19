@@ -77,10 +77,15 @@ function normalizePluginData(plugin, index, allowScreenshotPlaceholders = false)
   if (!Array.isArray(commands)) {
     throw new TypeError(`Список команд плагина №${index + 1} должен быть массивом.`);
   }
+  if (!Array.isArray(plugin.authors) || !plugin.authors.length) {
+    throw new TypeError(`У плагина №${index + 1} должен быть указан хотя бы один автор.`);
+  }
 
   return {
     title: getPluginText(plugin.title, `${fieldPrefix}.title`),
     description: getPluginText(plugin.description, `${fieldPrefix}.description`, true),
+    authors: plugin.authors.map((author, authorIndex) =>
+      getPluginText(author, `${fieldPrefix}.authors[${authorIndex}]`)),
     screenshots: plugin.screenshots.map((screenshot, screenshotIndex) => {
       const screenshotData = typeof screenshot === "string"
         ? { src: screenshot, alt: "" }
@@ -346,6 +351,11 @@ function createPluginCard(plugin, showTitle = true) {
     resources.append(heading, list);
     card.append(resources);
   }
+
+  const authors = document.createElement("p");
+  authors.className = "plugin-authors";
+  authors.textContent = `authors: ${plugin.authors.join(", ")}`;
+  card.append(authors);
 
   return card;
 }

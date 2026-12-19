@@ -187,6 +187,10 @@ main > * {
   filter: drop-shadow(0 0 12px rgba(183, 162, 123, 0.28));
 }
 
+.home-logo[hidden] {
+  display: none;
+}
+
 .home-tagline {
   margin: 0;
   color: var(--color-text);
@@ -243,8 +247,8 @@ main > * {
 }
 
 .home-contact-grid-president {
-  grid-template-columns: minmax(0, 180px);
-  max-width: 180px;
+  grid-template-columns: minmax(0, 198px);
+  max-width: 198px;
 }
 
 .home-contact-grid-leadership {
@@ -265,7 +269,7 @@ main > * {
 .home-contact-card {
   display: flex;
   width: 100%;
-  max-width: 180px;
+  max-width: 198px;
   flex-direction: column;
   align-items: center;
   gap: 7px;
@@ -283,11 +287,36 @@ main > * {
 
 .home-contact-card img {
   display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
   border: 1px solid rgba(183, 162, 123, 0.3);
   object-fit: cover;
   object-position: center top;
+}
+
+.home-contact-card--president {
+  max-width: 198px;
+}
+
+.home-contact-card--president img {
+  width: 180px;
+  height: 240px;
+}
+
+.home-contact-card--leadership {
+  max-width: 158px;
+}
+
+.home-contact-card--leadership img {
+  width: 140px;
+  height: 187px;
+}
+
+.home-contact-card--officers {
+  max-width: 128px;
+}
+
+.home-contact-card--officers img {
+  width: 110px;
+  height: 147px;
 }
 
 .home-contact-card:hover,
@@ -1947,7 +1976,7 @@ a {
 
   .home-contact-grid-leadership .home-contact-card:last-child {
     grid-column: 1 / -1;
-    width: min(100%, 180px);
+    width: min(100%, 158px);
   }
 
   .home-contact-grid-officers {

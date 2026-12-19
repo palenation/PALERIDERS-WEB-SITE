@@ -1,0 +1,85 @@
+{
+  "welcome": "Добро пожаловать!",
+  "logo": {
+    "src": "images/logo.png",
+    "alt": "Эмблема Paleriders"
+  },
+  "tagline": "Paleriders - Motorcycle Club - Мотоклуб в штате Сан-Андреас.",
+  "recruitmentParagraphs": [
+    "Тебя никто не уважает? Люди плюют на тебя? Чувствуешь беспомощность и хочешь отомстить? Ты хочешь силы, власти и признания? Я покажу тебе, как измениться. Ответь на вызов и мобилизируйся в наш строй!",
+    "Бледная нация призывает в свои войска всех убогих, лишённых и отвергнутых обществом!"
+  ],
+  "criteriaTitle": "Кого мы ищем?",
+  "criteriaIntro": "Важны твои личные качества. Нам нужны надёжные и проверенные люди.",
+  "criteria": [
+    "Надёжность, понимание понятия верности.",
+    "Умение вести себя в коллективе.",
+    "Понимание своей роли в иерархии мотоклуба.",
+    "Отсутствие радикальных идей в голове."
+  ],
+  "contactsTitle": "Хочешь присоединиться? Пиши людям ниже:",
+  "officers": {
+    "president": {
+      "image": "images/roules/presidentKWENYTJOESTAR.png",
+      "imageText": "Kwenyt Joestar",
+      "imageAlt": "Аватар президента Kwenyt Joestar",
+      "role": "President",
+      "href": "https://vk.ru/kwenytque"
+    },
+    "leadershipTitle": "Вице-президенты и секретарь",
+    "leadership": [
+      {
+        "image": "images/roules/vicepresidentTIMOHAEPTA.png",
+        "imageText": "Timoha Epta",
+        "imageAlt": "Аватар вице-президента Timoha Epta",
+        "role": "Vice President",
+        "href": "https://vk.ru/timbekishev"
+      },
+      {
+        "image": "images/roules/vicepresidentDEVOVERDREAM.png",
+        "imageText": "Devover Dream",
+        "imageAlt": "Аватар вице-президента Devover Dream",
+        "role": "Vice President",
+        "href": "https://vk.ru/backsidel"
+      },
+      {
+        "image": "images/roules/secretaryARTHASBLUEBERRY.png",
+        "imageText": "Arthas Blueberry",
+        "imageAlt": "Аватар секретаря Arthas Blueberry",
+        "role": "Secretary",
+        "href": "https://vk.ru/creepncrowl"
+      }
+    ],
+    "officersTitle": "Остальные офицеры",
+    "otherOfficers": [
+      {
+        "image": "images/roules/chaplainTIMAMAFIZIK.png",
+        "imageText": "Tima Mafizik",
+        "imageAlt": "Аватар капеллана Tima Mafizik",
+        "role": "Chaplain",
+        "href": "https://vk.ru/id553788814"
+      },
+      {
+        "image": "images/roules/sgtatarmsTAWERQADELAROSA.png",
+        "imageText": "Tawerqa Delarosa",
+        "imageAlt": "Аватар сержанта по оружию Tawerqa Delarosa",
+        "role": "Sgt-at-Arms",
+        "href": "https://vk.ru/romanzayka"
+      },
+      {
+        "image": "images/roules/sgtatarmsMAXIMSAMOVAR.png",
+        "imageText": "Maxim Samovar",
+        "imageAlt": "Аватар сержанта по оружию Maxim Samovar",
+        "role": "Sgt-at-Arms",
+        "href": "https://vk.ru/95benzinn"
+      },
+      {
+        "image": "images/roules/enforcerAUAUJ.png",
+        "imageText": "Au Auj",
+        "imageAlt": "Аватар энфорсера Au Auj",
+        "role": "Enforcer",
+        "href": "https://vk.ru/auauj"
+      }
+    ]
+  }
+}

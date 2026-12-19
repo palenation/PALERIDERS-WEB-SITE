@@ -62,10 +62,10 @@
 
     <section class="content-column" aria-label="Разделы сайта">
       <section id="home" class="page-section home-panel" role="tabpanel" aria-label="Главная">
-        <h2 class="home-welcome">Добро пожаловать!</h2>
+        <h2 class="home-welcome" id="home-welcome"></h2>
         <div class="home-hero">
-          <img class="home-logo" src="images/logo.png" alt="Эмблема Paleriders">
-          <p class="home-tagline">Paleriders - Motorcycle Club - Мотоклуб в штате Сан-Андреас.</p>
+          <img class="home-logo" id="home-logo" alt="" hidden>
+          <p class="home-tagline" id="home-tagline"></p>
         </div>
         <div class="information-layout">
           <section class="information-card" aria-labelledby="projects-heading">
@@ -109,66 +109,14 @@
           </section>
         </div>
         <section class="information-card home-criteria" aria-labelledby="home-criteria-heading">
-          <p>Тебя никто не уважает? Люди плюют на тебя? Чувствуешь беспомощность и хочешь отомстить? Ты хочешь силы, власти и признания? Я покажу тебе, как измениться. Ответь на вызов и мобилизируйся в наш строй!</p>
-          <p>Бледная нация призывает в свои войска всех убогих, лишённых и отвергнутых обществом!</p>
-          <h3 id="home-criteria-heading">Кого мы ищем?</h3>
-          <p>Важны твои личные качества. Нам нужны надёжные и проверенные люди.</p>
-          <ul class="home-criteria-list">
-            <li>Надёжность, понимание понятия верности..</li>
-            <li>Умение вести себя в коллективе.</li>
-            <li>Понимание своей роли в иерархии мотоклуба.</li>
-            <li>Отсутствие радикальных идей в голове.</li>
-          </ul>
+          <div id="home-text-content">
+            <p class="information-status">Загрузка текста главной страницы…</p>
+          </div>
         </section>
         <section class="home-contacts" aria-labelledby="home-contacts-heading">
-          <h3 id="home-contacts-heading">Хочешь присоединиться? Пиши людям ниже:</h3>
-          <div class="home-contact-grid home-contact-grid-president">
-            <a class="home-contact-card" href="https://vk.ru/kwenytque" target="_blank" rel="noopener noreferrer">
-              <img src="images/roules/presidentKWENYTJOESTAR.png" alt="" loading="lazy">
-              <span class="home-contact-name">Kwenyt Joestar</span>
-              <span class="home-contact-role">President</span>
-            </a>
-          </div>
-          <h4 class="home-contact-group-title">Вице-президенты и секретарь</h4>
-          <div class="home-contact-grid home-contact-grid-leadership">
-            <a class="home-contact-card" href="https://vk.ru/timbekishev" target="_blank" rel="noopener noreferrer">
-              <img src="images/roules/vicepresidentTIMOHAEPTA.png" alt="" loading="lazy">
-              <span class="home-contact-name">Timoha Epta</span>
-              <span class="home-contact-role">Vice President</span>
-            </a>
-            <a class="home-contact-card" href="https://vk.ru/backsidel" target="_blank" rel="noopener noreferrer">
-              <img src="images/roules/vicepresidentDEVOVERDREAM.png" alt="" loading="lazy">
-              <span class="home-contact-name">Devover Dream</span>
-              <span class="home-contact-role">Vice President</span>
-            </a>
-            <a class="home-contact-card" href="https://vk.ru/creepncrowl" target="_blank" rel="noopener noreferrer">
-              <img src="images/roules/secretaryARTHASBLUEBERRY.png" alt="" loading="lazy">
-              <span class="home-contact-name">Arthas Blueberry</span>
-              <span class="home-contact-role">Secretary</span>
-            </a>
-          </div>
-          <h4 class="home-contact-group-title">Остальные офицеры</h4>
-          <div class="home-contact-grid home-contact-grid-officers">
-            <a class="home-contact-card" href="https://vk.ru/id553788814" target="_blank" rel="noopener noreferrer">
-              <img src="images/roules/chaplainTIMAMAFIZIK.png" alt="" loading="lazy">
-              <span class="home-contact-name">Tima Mafizik</span>
-              <span class="home-contact-role">Chaplain</span>
-            </a>
-            <a class="home-contact-card" href="https://vk.ru/romanzayka" target="_blank" rel="noopener noreferrer">
-              <img src="images/roules/sgtatarmsTAWERQADELAROSA.png" alt="" loading="lazy">
-              <span class="home-contact-name">Tawerqa Delarosa</span>
-              <span class="home-contact-role">Sgt-at-Arms</span>
-            </a>
-            <a class="home-contact-card" href="https://vk.ru/95benzinn" target="_blank" rel="noopener noreferrer">
-              <img src="images/roules/sgtatarmsMAXIMSAMOVAR.png" alt="" loading="lazy">
-              <span class="home-contact-name">Maxim Samovar</span>
-              <span class="home-contact-role">Sgt-at-Arms</span>
-            </a>
-            <a class="home-contact-card" href="https://vk.ru/auauj" target="_blank" rel="noopener noreferrer">
-              <img src="images/roules/enforcerAUAUJ.png" alt="" loading="lazy">
-              <span class="home-contact-name">Au Auj</span>
-              <span class="home-contact-role">Enforcer</span>
-            </a>
+          <h3 id="home-contacts-heading"></h3>
+          <div id="home-officers" aria-live="polite">
+            <p class="information-status">Загрузка списка офицеров…</p>
           </div>
         </section>
       </section>
@@ -345,6 +293,7 @@
     <div class="footer-copy-text">(c) paleriders.MC All rights reserved.</div>
   </footer>
   <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
   <script src="js/leaders.js" defer></script>
   <script src="js/members.js" defer></script>
   <script src="js/information.js" defer></script>

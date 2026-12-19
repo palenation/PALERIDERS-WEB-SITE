@@ -123,6 +123,10 @@ main > * {
   text-shadow: 1px 1px #000;
 }
 
+.nav-label-mobile {
+  display: none;
+}
+
 .sidebar-navigation a:hover {
   border-color: var(--color-accent);
   background: rgba(183, 162, 123, 0.08);
@@ -670,6 +674,14 @@ main > * {
   margin-bottom: 4px;
   color: var(--color-accent);
   font-size: 0.72rem;
+}
+
+.nav-label-desktop {
+  display: none;
+}
+
+.nav-label-mobile {
+  display: inline;
 }
 
 .news-card-meta time,

@@ -41,6 +41,14 @@ function normalizeHistoryBlocks(blocks) {
       return { type: block.type, text: block.text };
     }
 
+    if (block.type === "spoiler") {
+      const summary = getHistoryText(block.summary);
+      if (!summary || typeof block.text !== "string") {
+        throw new TypeError(`В спойлере истории №${index + 1} отсутствует заголовок или текст.`);
+      }
+      return { type: "spoiler", summary, text: block.text };
+    }
+
     if (block.type === "image") {
       const src = window.PaleRidersMedia.safeImageUrl(block.src);
       if (!src) {
@@ -187,6 +195,17 @@ function createHistoryBlock(block) {
     const heading = document.createElement("h3");
     heading.textContent = block.text;
     return heading;
+  }
+
+  if (block.type === "spoiler") {
+    const spoiler = document.createElement("details");
+    spoiler.className = "history-spoiler";
+    const summary = document.createElement("summary");
+    summary.textContent = block.summary;
+    const paragraph = document.createElement("p");
+    appendHistoryInlineText(paragraph, block.text);
+    spoiler.append(summary, paragraph);
+    return spoiler;
   }
 
   if (block.type === "image") {

@@ -1,14 +1,14 @@
 [
   {
-    "type": "image",
+    "type": "photo",
+    "content": "images/media/image.png",
     "title": "Первая шестерка paleriders",
     "caption": "Скриншот игровой таблички первых участников мотоклуба.",
-    "src": "images/news/image.png",
     "alt": "Игровая табличка First 6 of Palenation с именами первых участников"
   },
   {
-    "type": "youtube",
-    "title": "Строевая подготовка by Cody Rivera",
-    "url": "https://www.youtube.com/watch?v=Qd1eLhk1syk"
+    "type": "video",
+    "content": "https://www.youtube.com/watch?v=Qd1eLhk1syk",
+    "title": "Строевая подготовка by Cody Rivera"
   }
 ]

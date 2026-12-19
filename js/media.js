@@ -34,82 +34,51 @@ function getMediaText(value) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function createMediaImageCard(item) {
-  const figure = document.createElement("figure");
-  figure.className = "media-card media-image-card";
+function createMediaCard(item) {
+  const article = document.createElement("article");
+  article.className = `media-card media-${item.type}-card`;
 
-  const link = document.createElement("a");
-  link.className = "media-image-link";
-  link.href = item.src;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+  const type = document.createElement("h3");
+  type.className = "media-item-type";
+  type.textContent = item.type === "photo" ? "Фото" : "Видео";
+  article.append(type);
 
-  const image = document.createElement("img");
-  image.src = item.src;
-  image.alt = item.alt || item.title || "Скриншот клуба";
-  image.loading = "lazy";
-  link.append(image);
-  figure.append(link);
+  if (item.type === "photo") {
+    const link = document.createElement("a");
+    link.className = "media-image-link";
+    link.href = item.content;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const image = document.createElement("img");
+    image.src = item.content;
+    image.alt = item.alt || item.title || "Фото клуба";
+    image.loading = "lazy";
+    link.append(image);
+    article.append(link);
+  } else {
+    article.append(window.PaleRidersYouTube.createPlayer(item.videoId, item.title));
+  }
 
   if (item.title || item.caption) {
-    const caption = document.createElement("figcaption");
+    const details = document.createElement("div");
+    details.className = "media-card-details";
     if (item.title) {
-      const title = document.createElement("span");
+      const title = document.createElement("h4");
       title.className = "media-card-title";
       title.textContent = item.title;
-      caption.append(title);
+      details.append(title);
     }
     if (item.caption) {
-      const description = document.createElement("span");
-      description.className = "media-card-caption";
-      description.textContent = item.caption;
-      caption.append(description);
+      const caption = document.createElement("p");
+      caption.className = "media-card-caption";
+      caption.textContent = item.caption;
+      details.append(caption);
     }
-    figure.append(caption);
-  }
-
-  return figure;
-}
-
-function createMediaVideoCard(item) {
-  const article = document.createElement("article");
-  article.className = "media-card media-video-card";
-
-  if (item.title) {
-    const title = document.createElement("h4");
-    title.className = "media-card-title";
-    title.textContent = item.title;
-    article.append(title);
-  }
-
-  article.append(window.PaleRidersYouTube.createPlayer(item.videoId, item.title));
-
-  if (item.caption) {
-    const caption = document.createElement("p");
-    caption.className = "media-card-caption";
-    caption.textContent = item.caption;
-    article.append(caption);
+    article.append(details);
   }
 
   return article;
-}
-
-function createMediaGroup(title, className, items, createCard) {
-  if (!items.length) {
-    return null;
-  }
-
-  const section = document.createElement("section");
-  section.className = "media-group";
-  const heading = document.createElement("h3");
-  heading.className = "media-group-title";
-  heading.textContent = title;
-
-  const grid = document.createElement("div");
-  grid.className = `media-grid ${className}`;
-  items.forEach((item) => grid.append(createCard(item)));
-  section.append(heading, grid);
-  return section;
 }
 
 function normalizeMediaItems(items) {
@@ -124,26 +93,27 @@ function normalizeMediaItems(items) {
 
     const title = getMediaText(item.title);
     const caption = getMediaText(item.caption);
-    if (item.type === "image") {
-      const src = safeMediaImageUrl(item.src);
-      if (!src) {
+    if (item.type === "photo") {
+      const content = safeMediaImageUrl(item.content);
+      const mediaDirectory = new URL("images/media/", document.baseURI).pathname;
+      if (!content || !new URL(content).pathname.startsWith(mediaDirectory)) {
         throw new TypeError(`У записи медиатеки №${index + 1} указан неверный путь к изображению.`);
       }
       return {
-        type: "image",
-        src,
+        type: "photo",
+        content,
         title,
         caption,
         alt: getMediaText(item.alt)
       };
     }
 
-    if (item.type === "youtube") {
-      const videoId = window.PaleRidersYouTube.getVideoId(item.url);
+    if (item.type === "video") {
+      const videoId = window.PaleRidersYouTube.getVideoId(item.content);
       if (!videoId) {
         throw new TypeError(`У записи медиатеки №${index + 1} указана неверная ссылка YouTube.`);
       }
-      return { type: "youtube", videoId, title, caption };
+      return { type: "video", videoId, title, caption };
     }
 
     throw new TypeError(`У записи медиатеки №${index + 1} неизвестный тип.`);
@@ -152,19 +122,12 @@ function normalizeMediaItems(items) {
 
 function renderMedia(items) {
   const entries = normalizeMediaItems(items);
-  const screenshots = entries.filter((item) => item.type === "image");
-  const videos = entries.filter((item) => item.type === "youtube");
-  const groups = [
-    createMediaGroup("Скриншоты", "media-screenshot-grid", screenshots, createMediaImageCard),
-    createMediaGroup("Видео", "media-video-grid", videos, createMediaVideoCard)
-  ].filter(Boolean);
-
-  if (!groups.length) {
+  if (!entries.length) {
     mediaLibrary.replaceChildren(createMediaStatus("Медиатека пока пуста."));
     return;
   }
 
-  mediaLibrary.replaceChildren(...groups);
+  mediaLibrary.replaceChildren(...entries.map(createMediaCard));
 }
 
 fetch("content/media.json")

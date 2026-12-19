@@ -334,9 +334,8 @@ main > * {
 
 .media-library {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  align-items: start;
-  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
 }
 
 .media-status {
@@ -346,32 +345,23 @@ main > * {
   line-height: 1.5;
 }
 
-.media-group-title {
-  margin: 0 0 12px;
+.media-item-type {
+  margin: 0 0 10px;
   color: var(--color-accent);
-  font-size: 1rem;
-}
-
-.media-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  align-items: start;
-  gap: 14px;
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 .media-card {
   min-width: 0;
-  padding: 10px;
+  padding: 12px;
   border: 1px solid var(--color-border);
   background: rgba(0, 0, 0, 0.24);
 }
 
-.media-image-card {
-  margin: 0;
-}
-
 .media-image-link {
-  display: block;
+  display: grid;
+  place-items: center;
   background: rgba(0, 0, 0, 0.45);
 }
 
@@ -384,14 +374,14 @@ main > * {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 320px;
+  max-height: 560px;
   object-fit: contain;
 }
 
-.media-image-card figcaption {
+.media-card-details {
   display: grid;
   gap: 5px;
-  margin-top: 9px;
+  margin-top: 10px;
   text-align: center;
 }
 
@@ -408,12 +398,12 @@ main > * {
   line-height: 1.5;
 }
 
-.media-video-card h4 {
-  margin: 0 0 9px;
-}
-
 .media-video-card .youtube-video-player {
   width: 100%;
+  margin: 0;
+}
+
+.media-card-title {
   margin: 0;
 }
 

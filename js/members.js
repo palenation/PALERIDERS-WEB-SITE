@@ -1,5 +1,9 @@
 const membersLeadership = document.querySelector("#members-leadership");
 const membersRoster = document.querySelector("#members-roster");
+const memberProfileDialog = document.querySelector("#member-profile-dialog");
+const memberProfileDialogContent = document.querySelector("#member-profile-dialog-content");
+const memberProfileDialogClose = document.querySelector("#member-profile-dialog-close");
+let memberProfiles = new Map();
 
 const memberFlagIcons = {
   russia: "https://cdn.discordapp.com/emojis/1219913852993409084.webp?size=44",
@@ -68,14 +72,111 @@ function loadMemberConfig(path) {
   });
 }
 
+function validateMemberProfiles(profiles) {
+  if (!profiles || typeof profiles !== "object" || Array.isArray(profiles)) {
+    throw new TypeError("Файл профилей должен содержать объект.");
+  }
+
+  return new Map(Object.entries(profiles).map(([nickname, profile]) => {
+    if (!nickname.trim() || !profile || typeof profile !== "object" || Array.isArray(profile)) {
+      throw new TypeError(`Некорректный профиль участника «${nickname}».`);
+    }
+    if (typeof profile.avatar !== "string" || !Array.isArray(profile.sections)) {
+      throw new TypeError(`В профиле «${nickname}» должны быть указаны avatar и sections.`);
+    }
+
+    let avatarUrl = "";
+    if (profile.avatar.trim()) {
+      let url;
+      try {
+        url = new URL(profile.avatar, document.baseURI);
+      } catch {
+        throw new TypeError(`В профиле «${nickname}» указан некорректный путь к аватару.`);
+      }
+      if (
+        (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "file:") ||
+        url.origin !== window.location.origin
+      ) {
+        throw new TypeError(`В профиле «${nickname}» указан недопустимый путь к аватару.`);
+      }
+      avatarUrl = url.href;
+    }
+
+    const sections = profile.sections.map((section, index) => {
+      if (
+        !section ||
+        typeof section !== "object" ||
+        Array.isArray(section) ||
+        typeof section.heading !== "string" ||
+        typeof section.text !== "string"
+      ) {
+        throw new TypeError(`Блок №${index + 1} в профиле «${nickname}» имеет неверный формат.`);
+      }
+      return { heading: section.heading, text: section.text };
+    });
+
+    return [nickname, { avatarUrl, sections }];
+  }));
+}
+
+function createMemberProfile(nickname, profile) {
+  const fragment = document.createDocumentFragment();
+  const title = createMemberElement("h2", "member-profile-title", nickname);
+  title.id = "member-profile-title";
+  fragment.append(title);
+
+  if (profile.avatarUrl) {
+    const avatar = document.createElement("img");
+    avatar.className = "member-profile-avatar";
+    avatar.src = profile.avatarUrl;
+    avatar.alt = `Аватар ${nickname}`;
+    avatar.width = 140;
+    avatar.height = 187;
+    avatar.decoding = "async";
+    fragment.append(avatar);
+  }
+
+  profile.sections.forEach((section) => {
+    const heading = section.heading.trim();
+    const text = section.text.trim();
+    if (!heading && !text) {
+      return;
+    }
+
+    const sectionElement = document.createElement("section");
+    sectionElement.className = "member-profile-section";
+    if (heading) {
+      sectionElement.append(createMemberElement("h3", "", heading));
+    }
+    if (text) {
+      sectionElement.append(createMemberElement("p", "", section.text));
+    }
+    fragment.append(sectionElement);
+  });
+
+  return fragment;
+}
+
+function openMemberProfile(nickname) {
+  const profile = memberProfiles.get(nickname) || { avatarUrl: "", sections: [] };
+  memberProfileDialogContent.replaceChildren(createMemberProfile(nickname, profile));
+  memberProfileDialog.setAttribute("aria-labelledby", "member-profile-title");
+  memberProfileDialog.showModal();
+  memberProfileDialog.scrollTop = 0;
+}
+
 function createMemberItem(member) {
   const iconUrl = memberFlagIcons[member.flag];
   if (!iconUrl) {
     throw new Error(`Неизвестный флаг для участника «${member.nickname}»: ${member.flag}`);
   }
 
-  const item = document.createElement("li");
+  const listItem = document.createElement("li");
+  const item = document.createElement("button");
+  item.type = "button";
   item.className = "member-item";
+  item.setAttribute("aria-haspopup", "dialog");
+  item.addEventListener("click", () => openMemberProfile(member.nickname));
 
   const flag = document.createElement("img");
   flag.className = "member-flag";
@@ -92,7 +193,8 @@ function createMemberItem(member) {
     item.append(createMemberElement("span", "member-note", `[${member.note}]`));
   }
 
-  return item;
+  listItem.append(item);
+  return listItem;
 }
 
 function createMemberGroup(title, description, members) {
@@ -145,8 +247,23 @@ function renderFinalMember(container, member) {
   container.append(list);
 }
 
-Promise.all([loadMemberConfig("data/hierarchy.json"), loadMemberConfig("data/members.json")])
-  .then(([hierarchy, roster]) => {
+memberProfileDialogClose.addEventListener("click", () => memberProfileDialog.close());
+memberProfileDialog.addEventListener("click", (event) => {
+  if (event.target === memberProfileDialog) {
+    memberProfileDialog.close();
+  }
+});
+memberProfileDialog.addEventListener("close", () => {
+  memberProfileDialogContent.replaceChildren();
+});
+
+Promise.all([
+  loadMemberConfig("data/hierarchy.json"),
+  loadMemberConfig("data/members.json"),
+  loadMemberConfig("content/member-profiles.json")
+])
+  .then(([hierarchy, roster, profiles]) => {
+    memberProfiles = validateMemberProfiles(profiles);
     renderMemberGroups(membersLeadership, hierarchyGroupDetails, hierarchy);
     renderMemberGroups(membersRoster, rosterGroupDetails, roster);
     renderFinalMember(membersRoster, roster.specialMember);

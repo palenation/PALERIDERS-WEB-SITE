@@ -32,18 +32,18 @@
     "resources": [
       {
         "type": "download",
-        "label": "Ссылка 1",
-        "url": "https://vk.ru/id553788814"
+        "label": "upload.ee",
+        "url": "https://www.upload.ee/files/20070545/paleriders_armour.7z.html"
       },
       {
         "type": "dependency",
-        "label": "Зависимость",
-        "url": "https://vk.ru/id553788814"
+        "label": "modloader",
+        "url": "https://www.gtagarage.com/mods/show.php?id=25377"
       },
       {
         "type": "download",
-        "label": "Ссылка 2",
-        "url": "https://vk.ru/id553788814"
+        "label": "google disk",
+        "url": "https://drive.google.com/file/d/1rbCwrHLnIIi1iqJixtlXMhSGBw6tBhHu/view?usp=sharing"
       }
     ]
   }

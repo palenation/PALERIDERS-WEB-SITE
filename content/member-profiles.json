@@ -17,7 +17,16 @@
   },
   "Tima Mafizik": {
     "avatar": "images/roules/chaplainTIMAMAFIZIK.png",
-    "sections": []
+    "sections": [
+      {
+        "heading": "",
+        "text": "Данный человек шарит за голду"
+      },
+      {
+        "heading": "",
+        "text": "танцуй пантера"
+      }
+    ]
   },
   "Tawerqa Delarosa": {
     "avatar": "images/roules/sgtatarmsTAWERQADELAROSA.png",

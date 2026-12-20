@@ -1,51 +1,47 @@
 [
   {
-    "type": "template",
-    "title": "Новые бронежилеты PALERIDERS",
-    "example": {
-      "title": "Бронежилеты PALERIDERS",
-      "screenshots": [
-        {
-          "src": "images/plugins/allarm.jpeg",
-          "alt": "Новые арморы Paleriders"
-        },
-        {
-          "src": "images/news/AqVLhAW9Ks8tb5mhrOP0sMBl_S8-DnceHRJfYu-9Cq9M9DpLou6XcHNH-75ijiFPp6xbuTV6aBBVjfGLuqyF4KPl.jpg",
-          "alt": "Скриншот игрового состава Paleriders"
-        },
-        {
-          "src": "images/news/zJ-sm1OnJBBPFpoDO1hOBA4iDcUh65qvCGnt1EBjld5KnTmJx_5q287Oy2s_sw-ncIfoxaET_PZflZTKBsjpHHkx.jpg",
-          "alt": "Игровой кадр Paleriders на экране ноутбука"
-        }
-      ],
-      "description": "Краткое описание скрипта или модификации.",
-      "authors": [
-        "Имя автора скрипта"
-      ],
-      "commands": [
-        "/название_команды [параметр] — описание команды"
-      ],
-      "installation": [
-        "Опишите первый шаг установки.",
-        "Опишите следующий шаг, если он необходим."
-      ],
-      "resources": [
-        {
-          "type": "download",
-          "label": "Ссылка 1",
-          "url": "https://vk.ru/id553788814"
-        },
-        {
-          "type": "dependency",
-          "label": "Зависимость",
-          "url": "https://vk.ru/id553788814"
-        },
-        {
-          "type": "download",
-          "label": "Ссылка 2",
-          "url": "https://vk.ru/id553788814"
-        }
-      ]
+  "title": "Бронежилеты PALERIDERS",
+  "screenshots": [
+    {
+      "src": "images/plugins/allarm.jpeg",
+      "alt": "Новые арморы Paleriders"
+    },
+    {
+      "src": "images/news/AqVLhAW9Ks8tb5mhrOP0sMBl_S8-DnceHRJfYu-9Cq9M9DpLou6XcHNH-75ijiFPp6xbuTV6aBBVjfGLuqyF4KPl.jpg",
+      "alt": "Скриншот игрового состава Paleriders"
+    },
+    {
+      "src": "images/news/zJ-sm1OnJBBPFpoDO1hOBA4iDcUh65qvCGnt1EBjld5KnTmJx_5q287Oy2s_sw-ncIfoxaET_PZflZTKBsjpHHkx.jpg",
+      "alt": "Игровой кадр Paleriders на экране ноутбука"
     }
+  ],
+  "description": "Краткое описание скрипта или модификации.",
+  "authors": [
+    "Имя автора скрипта"
+  ],
+  "commands": [
+    "/название_команды [параметр] — описание команды"
+  ],
+  "installation": [
+    "Опишите первый шаг установки.",
+    "Опишите следующий шаг, если он необходим."
+  ],
+  "resources": [
+    {
+      "type": "download",
+      "label": "Ссылка 1",
+      "url": "https://vk.ru/id553788814"
+    },
+    {
+      "type": "dependency",
+      "label": "Зависимость",
+      "url": "https://vk.ru/id553788814"
+    },
+    {
+      "type": "download",
+      "label": "Ссылка 2",
+      "url": "https://vk.ru/id553788814"
+    }
+  ]
   }
 ]

@@ -384,13 +384,17 @@ function createPluginCard(plugin, showTitle = true) {
   return card;
 }
 
-function createPluginTemplate(entry) {
+function createPluginSpoiler(plugin, title = plugin.title) {
   const spoiler = document.createElement("details");
-  spoiler.className = "plugin-template";
+  spoiler.className = "plugin-spoiler";
   const summary = document.createElement("summary");
-  summary.textContent = entry.title;
-  spoiler.append(summary, createPluginCard(entry.example, false));
+  summary.textContent = title;
+  spoiler.append(summary, createPluginCard(plugin, false));
   return spoiler;
+}
+
+function createPluginTemplate(entry) {
+  return createPluginSpoiler(entry.example, entry.title);
 }
 
 function renderPlugins(plugins) {
@@ -402,7 +406,7 @@ function renderPlugins(plugins) {
   }
 
   const entries = normalizedPlugins.map((entry) => (
-    entry.type === "template" ? createPluginTemplate(entry) : createPluginCard(entry)
+    entry.type === "template" ? createPluginTemplate(entry) : createPluginSpoiler(entry)
   ));
   if (!normalizedPlugins.some((entry) => entry.type !== "template")) {
     entries.push(createPluginStatus("Плагины пока не добавлены."));

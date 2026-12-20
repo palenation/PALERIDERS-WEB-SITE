@@ -29,17 +29,17 @@
         {
           "type": "download",
           "label": "Ссылка 1",
-          "url": "https://example.com/download"
+          "url": "https://vk.ru/id553788814"
         },
         {
           "type": "dependency",
           "label": "Зависимость",
-          "url": "https://example.com/dependency"
+          "url": "https://vk.ru/id553788814"
         },
         {
           "type": "download",
           "label": "Ссылка 2",
-          "url": "https://example.com/another-download"
+          "url": "https://vk.ru/id553788814"
         }
       ]
     }

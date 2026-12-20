@@ -785,28 +785,40 @@ main > * {
   white-space: pre-line;
 }
 
-.plugin-commands {
+.plugin-commands,
+.plugin-installation {
   margin-top: 12px;
   padding: 9px 11px;
   border: 1px solid var(--color-border);
   background: rgba(0, 0, 0, 0.24);
 }
 
-.plugin-commands summary {
+.plugin-commands summary,
+.plugin-installation summary {
   color: var(--color-accent);
   cursor: pointer;
 }
 
 .plugin-commands summary:hover,
-.plugin-commands summary:focus-visible {
+.plugin-commands summary:focus-visible,
+.plugin-installation summary:hover,
+.plugin-installation summary:focus-visible {
   color: var(--color-text);
 }
 
-.plugin-commands ul {
+.plugin-commands ul,
+.plugin-installation ol {
   display: grid;
   gap: 6px;
   margin: 9px 0 0;
   padding-left: 20px;
+}
+
+.plugin-installation li {
+  color: var(--color-text);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: pre-line;
 }
 
 .plugin-commands code {

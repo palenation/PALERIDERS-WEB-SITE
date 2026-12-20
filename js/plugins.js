@@ -77,6 +77,10 @@ function normalizePluginData(plugin, index, allowScreenshotPlaceholders = false)
   if (!Array.isArray(commands)) {
     throw new TypeError(`Список команд плагина №${index + 1} должен быть массивом.`);
   }
+  const installation = plugin.installation === undefined ? [] : plugin.installation;
+  if (!Array.isArray(installation)) {
+    throw new TypeError(`Инструкция по установке плагина №${index + 1} должна быть массивом.`);
+  }
   if (!Array.isArray(plugin.authors) || !plugin.authors.length) {
     throw new TypeError(`У плагина №${index + 1} должен быть указан хотя бы один автор.`);
   }
@@ -115,6 +119,11 @@ function normalizePluginData(plugin, index, allowScreenshotPlaceholders = false)
     commandsTitle: typeof plugin.commandsTitle === "string" && plugin.commandsTitle.trim()
       ? plugin.commandsTitle.trim()
       : "Команды",
+    installation: installation.map((step, stepIndex) =>
+      getPluginText(step, `${fieldPrefix}.installation[${stepIndex}]`)),
+    installationTitle: typeof plugin.installationTitle === "string" && plugin.installationTitle.trim()
+      ? plugin.installationTitle.trim()
+      : "Инструкция по установке",
     resources: normalizePluginResources(plugin.resources, index)
   };
 }
@@ -320,6 +329,21 @@ function createPluginCard(plugin, showTitle = true) {
     });
     commands.append(summary, list);
     card.append(commands);
+  }
+
+  if (plugin.installation.length) {
+    const installation = document.createElement("details");
+    installation.className = "plugin-installation";
+    const summary = document.createElement("summary");
+    summary.textContent = plugin.installationTitle;
+    const steps = document.createElement("ol");
+    plugin.installation.forEach((step) => {
+      const item = document.createElement("li");
+      item.textContent = step;
+      steps.append(item);
+    });
+    installation.append(summary, steps);
+    card.append(installation);
   }
 
   if (plugin.resources.length) {

@@ -4,6 +4,7 @@ const homeTagline = document.querySelector("#home-tagline");
 const homeTextContent = document.querySelector("#home-text-content");
 const homeContactsHeading = document.querySelector("#home-contacts-heading");
 const homeOfficers = document.querySelector("#home-officers");
+const homeProjectServerRows = Array.from(document.querySelectorAll(".information-project-server"));
 
 function getHomeText(value, fieldName) {
   if (typeof value !== "string" || !value.trim()) {
@@ -61,6 +62,30 @@ function normalizeOfficer(officer, tierName, index) {
     role: typeof officer.role === "string" ? officer.role.trim() : "",
     href: getHomeProfileUrl(officer.href, `${fieldPrefix}.href`)
   };
+}
+
+function normalizeServerPriorities(priorities) {
+  if (!priorities || typeof priorities !== "object" || Array.isArray(priorities)) {
+    throw new TypeError("В конфиге главной serverPriorities должен быть объектом.");
+  }
+
+  const knownServers = new Set(homeProjectServerRows.map((row) => row.dataset.server));
+  Object.keys(priorities).forEach((server) => {
+    if (!knownServers.has(server)) {
+      throw new TypeError(`В конфиге главной указан неизвестный сервер «${server}».`);
+    }
+  });
+
+  return homeProjectServerRows.reduce((result, row) => {
+    const server = row.dataset.server;
+    const serverPriorities = priorities[server] === undefined ? [] : priorities[server];
+    if (!Array.isArray(serverPriorities) || serverPriorities.length > 2) {
+      throw new TypeError(`Для сервера «${server}» можно задать не более двух приоритетов-массивом.`);
+    }
+    result[server] = serverPriorities.map((priority, index) =>
+      getHomeText(priority, `serverPriorities.${server}[${index}]`));
+    return result;
+  }, {});
 }
 
 function createOfficerCard(officer, tierClass) {
@@ -146,6 +171,7 @@ function normalizeHomeConfig(config) {
     criteriaIntro: getHomeText(config.criteriaIntro, "criteriaIntro"),
     criteria: config.criteria.map((text, index) => getHomeText(text, `criteria[${index}]`)),
     contactsTitle: getHomeText(config.contactsTitle, "contactsTitle"),
+    serverPriorities: normalizeServerPriorities(config.serverPriorities),
     officers: {
       president: normalizeOfficer(officers.president, "president", 0),
       leadershipTitle: getHomeText(officers.leadershipTitle, "officers.leadershipTitle"),
@@ -156,6 +182,24 @@ function normalizeHomeConfig(config) {
         normalizeOfficer(officer, "otherOfficers", index))
     }
   };
+}
+
+function renderServerPriorities(config) {
+  homeProjectServerRows.forEach((row) => {
+    const container = row.querySelector(".home-server-priorities");
+    if (!container) {
+      throw new Error(`В разметке отсутствует блок приоритетов сервера «${row.dataset.server}».`);
+    }
+
+    const badges = config.serverPriorities[row.dataset.server].map((priority) => {
+      const badge = document.createElement("span");
+      badge.className = "home-server-priority";
+      badge.setAttribute("role", "listitem");
+      badge.textContent = priority;
+      return badge;
+    });
+    container.replaceChildren(...badges);
+  });
 }
 
 function renderHomeText(config) {
@@ -216,6 +260,7 @@ fetch("content/home.json")
   .then(normalizeHomeConfig)
   .then((config) => {
     renderHomeText(config);
+    renderServerPriorities(config);
     renderHomeOfficers(config);
   })
   .catch((error) => {

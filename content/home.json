@@ -18,6 +18,11 @@
     "Отсутствие радикальных идей в голове."
   ],
   "contactsTitle": "Хочешь присоединиться? Пиши людям ниже:",
+  "serverPriorities": {
+    "ERP Saint-Louis": ["ПРИОРИТЕТ 1", "ПРИОРИТЕТ 2"],
+    "SRP Legacy": [],
+    "SRP Home": []
+  },
   "officers": {
     "president": {
       "image": "images/roules/presidentKWENYTJOESTAR.png",

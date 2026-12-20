@@ -19,7 +19,7 @@
   ],
   "contactsTitle": "Хочешь присоединиться? Пиши людям ниже:",
   "serverPriorities": {
-    "ERP Saint-Louis": ["ПРИОРИТЕТ 1", "ПРИОРИТЕТ 2"],
+    "ERP Saint-Louis": ["ПРИОРИТЕТ"],
     "SRP Legacy": [],
     "SRP Home": []
   },

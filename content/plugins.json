@@ -1,13 +1,13 @@
 [
   {
     "type": "template",
-    "title": "Paleriders Multitool (PTE)",
+    "title": "Новые бронежилеты PALERIDERS",
     "example": {
-      "title": "Название скрипта или модификации",
+      "title": "Бронежилеты PALERIDERS",
       "screenshots": [
         {
-          "src": "images/media/image.png",
-          "alt": "Игровой скриншот с табличкой первых участников Paleriders"
+          "src": "images/plugins/allarm.jpeg",
+          "alt": "Новые арморы Paleriders"
         },
         {
           "src": "images/news/AqVLhAW9Ks8tb5mhrOP0sMBl_S8-DnceHRJfYu-9Cq9M9DpLou6XcHNH-75ijiFPp6xbuTV6aBBVjfGLuqyF4KPl.jpg",

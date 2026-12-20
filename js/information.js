@@ -30,7 +30,7 @@ function formatLeaderPeriod(period) {
 
 function updateProjectStatuses(activeServers, unavailable = false) {
   projectServerRows.forEach((row) => {
-    const status = row.querySelector(".project-status");
+    const status = row.querySelector(".project-server-state");
     status.classList.remove("is-active", "is-inactive", "is-unavailable");
 
     if (unavailable) {

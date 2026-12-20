@@ -1912,13 +1912,13 @@ main > * {
   gap: 6px;
 }
 
+.information-project-server.has-server-priorities {
+  align-items: flex-start;
+}
+
 .information-project-server-details {
-  display: flex;
   min-width: 0;
   flex: 1 1 auto;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 7px;
 }
 
 .information-project-server-name {
@@ -1928,24 +1928,32 @@ main > * {
   overflow-wrap: anywhere;
 }
 
-.home-server-priorities {
+.information-project-server-indicators {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  flex: 0 0 auto;
+  align-items: flex-end;
   gap: 3px;
 }
 
-.home-server-priority {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 5px;
-  border: 1px solid #89ff9a;
-  color: #07140a;
-  background: #43ed68;
-  box-shadow: 0 0 8px rgba(67, 237, 104, 0.45);
-  font-size: 0.48rem;
-  letter-spacing: 0.03em;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+.home-server-priorities {
+  display: grid;
+  grid-template-columns: 83px;
+  gap: 3px;
+}
+
+.home-server-priorities:empty {
+  display: none;
+}
+
+.project-status.home-server-priority {
+  width: 83px;
+  border-color: rgba(95, 205, 124, 0.68);
+  color: #9acda2;
+  background: rgba(54, 166, 86, 0.13);
+  box-shadow: 0 0 7px rgba(54, 166, 86, 0.2);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .project-status {

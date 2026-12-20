@@ -193,11 +193,12 @@ function renderServerPriorities(config) {
 
     const badges = config.serverPriorities[row.dataset.server].map((priority) => {
       const badge = document.createElement("span");
-      badge.className = "home-server-priority";
+      badge.className = "project-status home-server-priority";
       badge.setAttribute("role", "listitem");
       badge.textContent = priority;
       return badge;
     });
+    row.classList.toggle("has-server-priorities", badges.length > 0);
     container.replaceChildren(...badges);
   });
 }

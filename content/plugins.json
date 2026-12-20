@@ -30,8 +30,8 @@
         "/название_команды [параметр] — описание команды"
       ],
       "installation": [
-        "Для установки модификации перенесите файлы из архива в Modloader. 
-        Для ручной установки - перенесите файлы swat.txd и swat.dff в gta3.img (папка models), а файлы SWATArmour1.dff и SWATHelmet1.dff в SAMP.img (папка SAMP) с помощью Crazy IMG Editor"
+        "Для установки модификации перенесите файлы из архива в Modloader."
+        "Для ручной установки - перенесите файлы swat.txd и swat.dff в gta3.img (папка models), а файлы SWATArmour1.dff и SWATHelmet1.dff в SAMP.img (папка SAMP) с помощью Crazy IMG Editor"
       ],
       "resources": [
         {

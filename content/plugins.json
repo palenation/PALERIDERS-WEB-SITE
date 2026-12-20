@@ -1,6 +1,5 @@
 [
   {
-<<<<<<< HEAD
   "title": "Бронежилеты PALERIDERS",
   "screenshots": [
     {
@@ -14,7 +13,6 @@
     {
       "src": "images/news/zJ-sm1OnJBBPFpoDO1hOBA4iDcUh65qvCGnt1EBjld5KnTmJx_5q287Oy2s_sw-ncIfoxaET_PZflZTKBsjpHHkx.jpg",
       "alt": "Игровой кадр Paleriders на экране ноутбука"
-=======
     "type": "template",
     "title": "Новые бронежилеты PALERIDERS",
     "example": {
@@ -65,7 +63,6 @@
           "url": "https://vk.ru/id553788814"
         }
       ]
->>>>>>> 8535b0b2b42e96a3c2d91bc0fff6f3a6719e5ca8
     }
   ],
   "description": "Краткое описание скрипта или модификации.",

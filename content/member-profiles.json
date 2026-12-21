@@ -2,11 +2,38 @@
 {
   "Kwenyt Joestar": {
     "avatar": "images/roules/presidentKWENYTJOESTAR.png",
-    "sections": []
+    "sections": [
+      {
+        "heading": "",
+        "text": "Национальный президент Бледной Нации с декабря 2026 года.."
+      },
+       {
+        "heading": "",
+        "text": "Бывший глава состава «Котоежики». В результате слияния с мотоклубом PALERIDERS в сентябре 2026 перешел в офицерский состав, после чего возглавил вторых."
+      },
+      {
+        "heading": "",
+        "text": "Занимал должность Enforcer. Отличился выоским уровнем стрельбы."
+      }
+    ]
   },
   "Timoha Epta": {
     "avatar": "images/roules/vicepresidentTIMOHAEPTA.png",
-    "sections": []
+    "sections": [
+      {
+        "heading": "",
+        "text": "Бесменный вице-президент мотоклуба. Курирует деятельность мотоклуба на SAMP-RP."
+      },
+       {
+        "heading": "",
+        "text": "Пополнил ряды бледной нациии совместно с Sponge Goth в мае 2024 года. Являлся президентом мотоклуба PALERIDERS в чаптере на SAMP-RP до его фактического роспуска."
+      },
+      {
+        "heading": "",
+        "text": "Отличается высоким уровнем дипломатических и упрвленческих навыков."
+      }
+    ]
+    ]
   },
   "Devover Dream": {
     "avatar": "images/roules/vicepresidentDEVOVERDREAM.png",

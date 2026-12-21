@@ -119,6 +119,20 @@ function validateMemberProfiles(profiles) {
   }));
 }
 
+function hasFilledMemberProfile(nickname) {
+  const profile = memberProfiles.get(nickname);
+  if (!profile) {
+    return false;
+  }
+
+  const hasAvatar = Boolean(profile.avatarUrl);
+  const hasContent = profile.sections.some(
+    (section) => section.heading.trim() || section.text.trim()
+  );
+
+  return hasAvatar || hasContent;
+}
+
 function createMemberProfile(nickname, profile) {
   const fragment = document.createDocumentFragment();
   const title = createMemberElement("h2", "member-profile-title", nickname);
@@ -185,12 +199,22 @@ function createMemberItem(member) {
   flag.loading = "lazy";
   flag.decoding = "async";
 
-  item.append(flag, createMemberElement("span", "member-nickname", member.nickname));
+  const meta = document.createElement("span");
+  meta.className = "member-item-meta";
+  meta.append(flag, createMemberElement("span", "member-nickname", member.nickname));
   if (member.position) {
-    item.append(createMemberElement("span", "member-position", `(${member.position})`));
+    meta.append(createMemberElement("span", "member-position", `(${member.position})`));
   }
   if (member.note) {
-    item.append(createMemberElement("span", "member-note", `[${member.note}]`));
+    meta.append(createMemberElement("span", "member-note", `[${member.note}]`));
+  }
+  item.append(meta);
+
+  if (hasFilledMemberProfile(member.nickname)) {
+    item.classList.add("member-item--has-profile");
+    const badge = createMemberElement("span", "member-profile-badge", "ПРОФИЛЬ");
+    badge.setAttribute("aria-label", "Профиль заполнен");
+    item.append(badge);
   }
 
   listItem.append(item);

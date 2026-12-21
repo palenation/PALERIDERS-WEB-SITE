@@ -38,6 +38,16 @@
       "nickname": "Au Auj",
       "position": "Enforcer",
       "flag": "ukraine"
+    },
+        {
+      "nickname": "Daneil Ananev",
+      "position": "Enforcer",
+      "flag": "russia"
+    },
+        {
+      "nickname": "Matthew Matias",
+      "position": "Sgt-at-Arms",
+      "flag": "russia"
     }
   ],
   "founders": [

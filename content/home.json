@@ -85,6 +85,20 @@
         "role": "Enforcer",
         "href": "https://vk.ru/auauj"
       }
+            {
+        "image": "images/roules/enforcerDANIELANANEV.png",
+        "imageText": "Daniel Ananev",
+        "imageAlt": "Аватар энфорсера Daniel Ananev",
+        "role": "Enforcer",
+        "href": "https://vk.ru/klesh163"
+      }
+       {
+        "image": "images/roules/sgtatarmsMATTHEWMATIAS.png",
+        "imageText": "Matthew Matias",
+        "imageAlt": "Аватар сержанта по оружию Matthew Matias",
+        "role": "Sgt-at-Arms",
+        "href": "https://vk.ru/id1078914612"
+      },
     ]
   }
 }

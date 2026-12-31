@@ -86,5 +86,43 @@
       }
     ],
     "published": true
+  },
+  {
+    "id": "news6",
+    "title": "Итоги 2026 года + итоги розыгрыша",
+    "date": "2026-12-31",
+    "summary": "Подведем, наконец, итоги этого блядского года!",
+    "cover": "images/news/p6rV779VZAhETNGdFCNtcDIO_0YFzZKs2mt3sbUlrL28-73ER_3Db3-7wJDzE0jsBEJ1SF59G3u5QQ-1fopKKKzvio6L5w.jpg",
+    "body": "С новым годом, поганцы и отморозки САМПа!\nБледная нация прошла этот год успешно именно вместе с вами, спасибо за это!\nЖелаем от всего клуба в грядущем году успехов и новых свершений!\n\nПроведите этот день вместе со своими близкими, даже если они не рядом с вами.\n\nТакже сегодня подведены итоги новогоднего розыгрыша!\n\nПоздравляем победителей. Для получения призов отпишите в личные сообщения одному из контактов в группе VK (или кликните на аватар любого человека главной странички сайта), срок выдачи - до 14 дней.\n\nВводи промокод #pale на сервере Evolve RP Saint-Louis и вступай в ряды бледной нации, расти вместе с нами или будешь вздрочен!",
+    "images": [
+      {
+        "src": "images/news/p6rV779VZAhETNGdFCNtcDIO_0YFzZKs2mt3sbUlrL28-73ER_3Db3-7wJDzE0jsBEJ1SF59G3u5QQ-1fopKKKzvio6L5w.jpg"
+      },
+      {
+        "src": "images/news/4VDewYyqLa7hurIOyWvRiinAwWTDf5E0PIj_QxQsYWl_5Ms0GexrIkfxBPZEv_-U4MznDzVCM2QQ_po3t7IjMGlc.jpg"
+      },
+      {
+        "src": "images/news/UQnHfMwc1wfDcLoy7RV737SOR7dXM-YyX4GKV2lm2pbgfqeJdWhIyah8xUQMl3A2wcHlLPQyjQMZC5IbQXnKraHj.jpg"
+      },
+      {
+        "src": "images/news/Jw5fwm-B8VulhEwWkobr8ubJ7j76oZ3hDxUCNGo0Axgyd2xd2z4vDY_-D2otbNv0u03OZYEtqmPJ1PMS0R2r8eb4.jpg"
+      },
+      {
+        "src": "images/news/bXrLLGO8iwb2HElxZNH7wW_NbKk_F30SpmfLOSb6ekEm4X5k0VfZavnMuiMddxgSC7-C-5H0zhFkpTd6JlzUBzgF.jpg"
+      },
+      {
+        "src": "images/news/T9zla1r1kcW3NE0LZoEj0zXu-3Cu5Bpk2Vbbq3ET4iJiI13VV5ybLf2ttU4r3bCGNva_Z9Ew688d_LnhBbVMYQkU.jpg"
+      },
+      {
+        "src": "images/news/CkEY9YA917OzPupQU_EbECPNNPJLrAJG9oxbBFV4lfeGtIw9l2ykSGeOd8vjNY2Kmo41cCSwoBBOkSVPsKMJl5kM.jpg"
+      },
+      {
+        "src": "images/news/p0t3tjOCPB3U320hOScLB7HXiIDKrV9mPVTGJyh6idzde3BWaV-CFZbZD_JCM9EAwO3m7emN58U9bSgsZItMpj6wq3sSkw.jpg"
+      },
+      {
+        "src": "images/news/X-0F2xXdlD9PzOuhDsG-Tb6FCeLANjmwYc2n82tzmCHUtS5AvvZy3_sHNwyqKls8Og0mT5N_Tb0viypq1x-wadcIkeS66g.jpg"
+      }
+    ],
+    "published": true
   }
 ]
